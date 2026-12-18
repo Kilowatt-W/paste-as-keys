@@ -50,7 +50,7 @@ func targetHint() string {
 	if len(title) > 60 {
 		title = append(title[:57], []rune("...")...)
 	}
-	return " - Ziel: " + string(title)
+	return fmt.Sprintf(tr(mTarget), string(title))
 }
 
 // pressStep sendet einen Tastendruck samt Modifikatoren.
@@ -89,7 +89,7 @@ func pressStep(s step, d time.Duration) {
 // typeFlow wartet, bis ein Ziel-Fenster (VMware/VNC) den Fokus hat, und tippt dann den Text.
 func typeFlow(text string, o options) {
 	if !atomic.CompareAndSwapInt32(&busy, 0, 1) {
-		setStatus("Es wird gerade getippt - bitte warten.")
+		setStatus(tr(mBusy))
 		return
 	}
 	defer atomic.StoreInt32(&busy, 0)
@@ -99,22 +99,22 @@ func typeFlow(text string, o options) {
 
 	text = prepare(text, o)
 	if text == "" {
-		finish("nichts zu tippen")
-		setStatus("Nichts zu tippen (Text leer).")
+		finish(tr(mNothing))
+		setStatus(tr(mNothingStatus))
 		return
 	}
 	steps, fallback := planText(text, layoutFor(o.layout))
 
-	setCaption(captionBase + " - wartet auf Ziel-Fenster (Esc = Abbruch)")
+	setCaption(captionBase + " – " + tr(mWaiting))
 	waitUntil(func() bool { return !down(vkEscape) }, time.Second)
 	deadline := time.Now().Add(60 * time.Second)
 	for !foreground().allowed() {
 		if stop() {
-			finish("abgebrochen")
+			finish(tr(mAborted))
 			return
 		}
 		if time.Now().After(deadline) {
-			finish("Zeitueberschreitung: kein Ziel-Fenster")
+			finish(tr(mTimeout))
 			return
 		}
 		time.Sleep(100 * time.Millisecond)
@@ -125,11 +125,11 @@ func typeFlow(text string, o options) {
 	}, 3*time.Second)
 	time.Sleep(250 * time.Millisecond)
 	if !foreground().allowed() {
-		finish("Fokus verloren, nichts getippt")
+		finish(tr(mFocusLost))
 		return
 	}
 
-	setCaption(captionBase + " - tippt ... " + abortHint())
+	setCaption(captionBase + " – " + fmt.Sprintf(tr(mTyping), abortHint()))
 	aborted, done := false, 0
 	lastShown := time.Now()
 	typingNow.Store(true)
@@ -143,7 +143,7 @@ func typeFlow(text string, o options) {
 		done = i
 		pressStep(s, cfg.delay)
 		if time.Since(lastShown) > 500*time.Millisecond { // Fortschritt, gedrosselt
-			setCaption(fmt.Sprintf("%s - tippt %d %% %s", captionBase, (i+1)*100/len(steps), abortHint()))
+			setCaption(captionBase + " – " + fmt.Sprintf(tr(mTypingPct), (i+1)*100/len(steps), abortHint()))
 			lastShown = time.Now()
 		}
 	}
@@ -151,30 +151,30 @@ func typeFlow(text string, o options) {
 	typingNow.Store(false)
 	switch {
 	case aborted:
-		why := "Tray-Menue"
+		why := tr(mWhyTray)
 		switch vk := abortVK.Load(); {
 		case vk == vkEscape || (vk == 0 && escSeen):
-			why = "Esc"
+			why = tr(mWhyEsc)
 		case vk != 0:
-			why = "Tastendruck erkannt"
+			why = tr(mWhyKey)
 		}
-		finish(fmt.Sprintf("abgebrochen bei %d %% (%s)", done*100/len(steps), why))
+		finish(fmt.Sprintf(tr(mAbortedAt), done*100/len(steps), why))
 	case fallback > 0:
-		finish(fmt.Sprintf("fertig (%d Zeichen nicht im Layout, Unicode-Fallback)", fallback))
+		finish(fmt.Sprintf(tr(mDoneFallback), fallback))
 	default:
-		finish(fmt.Sprintf("fertig (%d Zeichen)", utf8.RuneCountInString(text)))
+		finish(fmt.Sprintf(tr(mDone), utf8.RuneCountInString(text)))
 	}
 }
 
 // finish meldet das Ende des Tippens in Titel, Tray-Tooltip und (notify=1) als Benachrichtigung.
 func finish(msg string) {
-	setCaption(captionBase + " - " + msg)
+	setCaption(captionBase + " – " + msg)
 	trayNotify(msg)
 }
 
 func abortHint() string {
 	if cfg.abortOnKey {
-		return "(jede Taste = Abbruch)"
+		return tr(mHintAny)
 	}
-	return "(Esc = Abbruch)"
+	return tr(mHintEsc)
 }

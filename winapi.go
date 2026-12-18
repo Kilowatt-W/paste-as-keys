@@ -85,6 +85,7 @@ var (
 	pSetEvent                  = kernel32.NewProc("SetEvent")
 	pWaitForSingleObject       = kernel32.NewProc("WaitForSingleObject")
 	pGetCurrentThreadId        = kernel32.NewProc("GetCurrentThreadId")
+	pGetUserDefaultUILanguage  = kernel32.NewProc("GetUserDefaultUILanguage")
 )
 
 const (

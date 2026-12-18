@@ -28,10 +28,11 @@ type config struct {
 	opts                  options
 	editor                bool // Hotkey oeffnet das Editor-Fenster (sonst direkt tippen)
 	showOnStart           bool
-	menuMask              bool // bei Alt/Win-Hotkey Dummy-Taste senden (kein Alt-Menue/Startmenue)
-	notify                bool // Windows-Benachrichtigung, wenn das Tippen endet
-	remember              bool // Fensterauswahl in %APPDATA%\Paste-as-Keys\state.ini merken
-	abortOnKey            bool // echter Tastendruck waehrend des Tippens bricht ab (und wird verschluckt)
+	menuMask              bool   // bei Alt/Win-Hotkey Dummy-Taste senden (kein Alt-Menue/Startmenue)
+	notify                bool   // Windows-Benachrichtigung, wenn das Tippen endet
+	remember              bool   // Fensterauswahl in %APPDATA%\Paste-as-Keys\state.ini merken
+	abortOnKey            bool   // echter Tastendruck waehrend des Tippens bricht ab (und wird verschluckt)
+	language              string // Oberflaechensprache: auto (Windows), de, en
 }
 
 var cfg = config{
@@ -186,6 +187,8 @@ func loadConfig() {
 			if b, ok := parseBool(v); ok {
 				cfg.editor = b
 			}
+		case "language", "sprache":
+			cfg.language = v
 		case "abortonkey":
 			if b, ok := parseBool(v); ok {
 				cfg.abortOnKey = b

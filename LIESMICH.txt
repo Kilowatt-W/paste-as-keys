@@ -1,6 +1,7 @@
 Paste-as-Keys
 =============
 Copyright (c) 2026 kw-world.net – Version siehe Tray-Menü (Rechtsklick) oder Dateieigenschaften der exe.
+English version: README.txt
 
 Tippt den Text der Zwischenablage als echte Tastenanschläge in VMware- und VNC-Konsolen –
 für Konsolen ohne Zwischenablage (fehlende VMware Tools, VNC ohne Clipboard, BIOS, Bootloader,
@@ -39,6 +40,7 @@ Tray-Icon (neben der Uhr, ggf. unter ^)
 
 Einstellungen (paste-as-keys.ini)
 ---------------------------------
+language=auto       Sprache der Oberfläche: auto (wie Windows), de, en
 hotkey=alt+f12      Tastenkombination (z. B. pause, ctrl+shift+f12, scrolllock)
 layout=de           Startwert Tastaturlayout im Gast (de/us)
 delay=12            Pause zwischen Tasten in ms – erhöhen, wenn Zeichen fehlen (z. B. 30)

@@ -11,6 +11,7 @@
 package main
 
 import (
+	"fmt"
 	"runtime"
 	"syscall"
 	"unsafe"
@@ -86,6 +87,8 @@ func main() {
 	runtime.LockOSThread()
 	loadConfig()
 	loadState() // zuletzt im Fenster gewaehlte Optionen (ueberschreiben die ini-Startwerte)
+	sysLang, _, _ := pGetUserDefaultUILanguage.Call()
+	uiLang = pickLang(cfg.language, uint16(sysLang)&0x3FF)
 
 	mtx, _ := syscall.UTF16PtrFromString("Local\\PasteAsKeysMutex")
 	evn, _ := syscall.UTF16PtrFromString("Local\\PasteAsKeysShow")
@@ -101,11 +104,11 @@ func main() {
 	}
 
 	if !createMainWindow() {
-		msgBox(captionBase, "Fenster konnte nicht erstellt werden.")
+		msgBox(captionBase, tr(mErrWindow))
 		return
 	}
 
-	trayTip = captionBase + " " + appVersion + " - Hotkey: " + cfg.hotkeyText
+	trayTip = fmt.Sprintf(tr(mTipIdle), captionBase, appVersion, cfg.hotkeyText)
 	trayInit()
 	defer trayRemove()
 
@@ -120,7 +123,7 @@ func main() {
 	mod, _, _ := pGetModuleHandle.Call(0)
 	hook, _, _ := pSetWindowsHookEx.Call(13 /*WH_KEYBOARD_LL*/, hookCb, mod, 0)
 	if hook == 0 {
-		msgBox(captionBase, "Tastatur-Hook konnte nicht installiert werden - der Hotkey funktioniert nicht.")
+		msgBox(captionBase, tr(mErrHook))
 	}
 
 	if cfg.showOnStart {

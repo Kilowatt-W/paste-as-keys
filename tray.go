@@ -165,11 +165,11 @@ func trayMenu() {
 	pAppendMenu.Call(m, mfString|mfGrayed, idTrayInfo, menuVersion)
 	pAppendMenu.Call(m, mfString|mfGrayed, idTrayInfo, menuCopyright)
 	pAppendMenu.Call(m, mfSeparator, 0, 0)
-	pAppendMenu.Call(m, mfString, idTrayShow, u16("Fenster zeigen"))
-	pAppendMenu.Call(m, typeFl, idTrayType, u16("Zwischenablage tippen (Ziel-Fenster anklicken)"))
-	pAppendMenu.Call(m, abortFl, idTrayAbort, u16("Tippen abbrechen"))
+	pAppendMenu.Call(m, mfString, idTrayShow, u16(tr(mMenuShow)))
+	pAppendMenu.Call(m, typeFl, idTrayType, u16(tr(mMenuType)))
+	pAppendMenu.Call(m, abortFl, idTrayAbort, u16(tr(mMenuAbort)))
 	pAppendMenu.Call(m, mfSeparator, 0, 0)
-	pAppendMenu.Call(m, mfString, idTrayQuit, u16("Beenden"))
+	pAppendMenu.Call(m, mfString, idTrayQuit, u16(tr(mQuit)))
 	pSetMenuDefaultItem.Call(m, idTrayShow, 0)
 
 	var pt [2]int32

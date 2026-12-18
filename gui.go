@@ -158,21 +158,21 @@ func createMainWindow() bool {
 		return false
 	}
 
-	hLabel = mk("STATIC", "Zwischenablage als Klartext - vor dem Tippen editierbar:", 0, 0, 0, fontUI)
+	hLabel = mk("STATIC", tr(mLabel), 0, 0, 0, fontUI)
 	hEdit = mk("EDIT", "", esMultiline|esAutoVScrol|esWantReturn|wsVScroll|wsTabStop, wsExClientEdge, idEdit, fontMono)
 	pSendMessage.Call(hEdit, emLimit, 0, 0)
 
-	hGrpLay = mk("BUTTON", "Tastaturlayout im Gast", bsGroupBox, 0, 0, fontUI)
-	hGrpEnc = mk("BUTTON", "Zeichensatz", bsGroupBox, 0, 0, fontUI)
-	hDE = mk("BUTTON", "Deutsch (QWERTZ)", bsAutoRadio|wsGroup|wsTabStop, 0, 201, fontUI)
-	hUS = mk("BUTTON", "Englisch (US, QWERTY)", bsAutoRadio, 0, 202, fontUI)
-	hUTF8 = mk("BUTTON", "UTF-8 (Text unveraendert)", bsAutoRadio|wsGroup|wsTabStop, 0, 211, fontUI)
-	hISO = mk("BUTTON", "ISO-8859-1 (Sonderzeichen ersetzen)", bsAutoRadio, 0, 212, fontUI)
-	hTrim = mk("BUTTON", "Abschliessende Zeilenumbrueche entfernen (kein Enter am Ende)", bsAutoCheckBox|wsTabStop, 0, 301, fontUI)
-	hReload = mk("BUTTON", "Zwischenablage neu laden", wsTabStop, 0, idReload, fontUI)
-	hSend = mk("BUTTON", "Tippen  (Strg+Enter)", bsDefPushButton|wsTabStop, 0, idSend, fontUI)
-	hStrip = mk("BUTTON", "Markdown/HTML entfernen", wsTabStop, 0, idStrip, fontUI)
-	hQuit = mk("BUTTON", "Beenden", wsTabStop, 0, idQuit, fontUI)
+	hGrpLay = mk("BUTTON", tr(mGrpLayout), bsGroupBox, 0, 0, fontUI)
+	hGrpEnc = mk("BUTTON", tr(mGrpCharset), bsGroupBox, 0, 0, fontUI)
+	hDE = mk("BUTTON", tr(mLayDE), bsAutoRadio|wsGroup|wsTabStop, 0, 201, fontUI)
+	hUS = mk("BUTTON", tr(mLayUS), bsAutoRadio, 0, 202, fontUI)
+	hUTF8 = mk("BUTTON", tr(mUTF8), bsAutoRadio|wsGroup|wsTabStop, 0, 211, fontUI)
+	hISO = mk("BUTTON", tr(mISO), bsAutoRadio, 0, 212, fontUI)
+	hTrim = mk("BUTTON", tr(mTrim), bsAutoCheckBox|wsTabStop, 0, 301, fontUI)
+	hReload = mk("BUTTON", tr(mReload), wsTabStop, 0, idReload, fontUI)
+	hSend = mk("BUTTON", tr(mSend), bsDefPushButton|wsTabStop, 0, idSend, fontUI)
+	hStrip = mk("BUTTON", tr(mStrip), wsTabStop, 0, idStrip, fontUI)
+	hQuit = mk("BUTTON", tr(mQuit), wsTabStop, 0, idQuit, fontUI)
 	hStatus = mk("STATIC", "", ssEndEllipsis, 0, 0, fontUI)
 
 	applyOptions(cfg.opts)
@@ -286,10 +286,10 @@ func loadClipboard(force bool) {
 	t := cleanText(clipboardText())
 	setText(hEdit, strings.ReplaceAll(t, "\n", "\r\n"))
 	if t == "" {
-		setStatus("Die Zwischenablage enthaelt keinen Text.")
+		setStatus(tr(mClipEmpty))
 		return
 	}
-	setStatus(fmt.Sprintf("Geladen: %d Zeichen, %d Zeilen - als Klartext, Formatierung entfernt.",
+	setStatus(fmt.Sprintf(tr(mLoaded),
 		utf8.RuneCountInString(t), strings.Count(t, "\n")+1))
 }
 
@@ -298,12 +298,12 @@ func loadClipboard(force bool) {
 func stripEditor() {
 	t, kind := stripMarkup(getEditText())
 	if kind == "" {
-		setStatus("Kein Markdown/HTML gefunden - Text unveraendert.")
+		setStatus(tr(mNoMarkup))
 		return
 	}
 	t = cleanText(t)
 	setText(hEdit, strings.ReplaceAll(t, "\n", "\r\n"))
-	setStatus(fmt.Sprintf("%s entfernt: %d Zeichen, %d Zeilen. Original: \"Zwischenablage neu laden\".",
+	setStatus(fmt.Sprintf(tr(mStripped),
 		kind, utf8.RuneCountInString(t), strings.Count(t, "\n")+1))
 	pSetFocus.Call(hEdit)
 }
@@ -372,7 +372,7 @@ func wndProc(hwnd, msg, wp, lp uintptr) uintptr {
 		case 201, 202, 211, 212, 301: // Layout, Zeichensatz, Zeilenumbrueche: Auswahl merken
 			if wp>>16 == 0 { // BN_CLICKED
 				if err := saveState(readOptions()); err != nil {
-					setStatus("Auswahl konnte nicht gespeichert werden: " + err.Error())
+					setStatus(fmt.Sprintf(tr(mSaveFail), err))
 				}
 			}
 		case idStrip:

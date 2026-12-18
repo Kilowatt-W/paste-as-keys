@@ -1,6 +1,7 @@
 # Paste-as-Keys – Projektkontext für Claude Code
 
-Besitzer: Wolfgang (IT-Manager, Österreich). Sprache in Chat, Doku und Code-Kommentaren: **Deutsch**.
+Besitzer: Wolfgang (IT-Manager, Österreich). Sprache in Chat, Doku und Code-Kommentaren: **Deutsch**. Ausnahme: Oberfläche und
+Anwender-Anleitungen sind zweisprachig DE/EN (Wunsch des Besitzers, 2026-12-18); GitHub-`README.md` ist Englisch.
 Ton: knapp, technisch präzise, gern trocken-ironisch, aber substanziell.
 
 ## Zweck
@@ -9,7 +10,9 @@ VMware-Konsolen und VNC-Viewer tippt – für Konsolen ohne Clipboard-Sync (VMwa
 VNC ohne Clipboard-Channel, BIOS/Bootloader/Installer). Getippt wird nur, wenn ein Ziel-Fenster
 den Fokus hat.
 
-## Stand (v1.7, 2026-12-18)
+## Stand (v1.8, 2026-12-18)
+- v1.8: Oberfläche zweisprachig DE/EN (`i18n.go`, `language=auto|de|en`, auto = Windows-Anzeigesprache); Anleitungen
+  zweisprachig: `README.md` (EN, GitHub) + `README.de.md`, im ZIP `LIESMICH.txt` (DE) + `README.txt` (EN); ini-Kommentare DE/EN.
 - v1.7: Version und „Copyright (c) 2026 kw-world.net" im Tray-Menü (Kopfzeilen), Version im Tooltip, Copyright/Firma in den exe-Eigenschaften.
 - v1.6: Echter Tastendruck während des Tippens bricht ab und wird verschluckt (`abortonkey=1`), Meldung mit Prozent und Grund. Vom Benutzer getestet: funktioniert.
 - v1.5: Auswahl im Fenster wird gemerkt (`%APPDATA%\Paste-as-Keys\state.ini`, abschaltbar mit `remember=0`).
@@ -54,7 +57,10 @@ den Fokus hat.
 | `build.cmd` | Build unter Windows (go-winres, vet, test, build) |
 | `release.cmd` | Release: ruft `build.cmd`, erzeugt `dist\paste-as-keys-<Version>.zip` (exe, ini, `LIESMICH.txt`) + `.sha256`; Version aus `winres.json` |
 | `version.go` | `appVersion`, `appCopyright` (Tray). **Version heben = `version.go` + `winres/winres.json`**; `version_test.go` schlägt fehl, wenn sie auseinanderlaufen |
-| `LIESMICH.txt` | Kurzanleitung für Anwender (liegt im Release-ZIP) |
+| `i18n.go` | **plattformunabhängig**: alle sichtbaren Texte DE/EN (`texts[msgID]`, `tr(id)`), `pickLang`; `i18n_test.go` prüft Vollständigkeit und gleiche Platzhalter. **Neuer UI-Text = neue msgID mit beiden Sprachen** |
+| `README.md` / `README.de.md` | GitHub-Readme Englisch / Deutsch |
+| `README.txt` / `LIESMICH.txt` | Anwender-Anleitung Englisch / Deutsch (im Release-ZIP) |
+
 | `.gitattributes` | `*.cmd` immer CRLF (cmd verträgt LF bei `goto`/Labels schlecht), Binärdateien als binary |
 
 ## Build

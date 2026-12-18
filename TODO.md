@@ -34,3 +34,5 @@
 - [x] Echter Tastendruck während des Tippens bricht ab und wird verschluckt (`abortonkey`), ohne BlockInput/Admin (2026-12-18)
 - [x] Release-Paket: release.cmd → dist\paste-as-keys-<Version>.zip (exe, ini, LIESMICH.txt) + SHA256 (2026-12-18)
 - [x] Version und Copyright (c) 2026 kw-world.net im Tray-Menü, Tooltip und in den exe-Eigenschaften; version_test.go hält Code und winres.json synchron (2026-12-18)
+- [x] Oberfläche und Anleitungen zweisprachig DE/EN (i18n.go, language=auto|de|en, README.md/README.de.md, LIESMICH.txt/README.txt, ini) (2026-12-18)
+- [x] Alte 1.6.0-Dateien aus dist entfernt (2026-12-18)
