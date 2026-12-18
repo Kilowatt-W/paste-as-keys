@@ -76,6 +76,7 @@ var hookCb = syscall.NewCallback(hookProc)
 func main() {
 	runtime.LockOSThread()
 	loadConfig()
+	loadState() // zuletzt im Fenster gewaehlte Optionen (ueberschreiben die ini-Startwerte)
 
 	mtx, _ := syscall.UTF16PtrFromString("Local\\PasteAsKeysMutex")
 	evn, _ := syscall.UTF16PtrFromString("Local\\PasteAsKeysShow")

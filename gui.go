@@ -369,6 +369,12 @@ func wndProc(hwnd, msg, wp, lp uintptr) uintptr {
 		return 0
 	case wmCommand:
 		switch wp & 0xFFFF {
+		case 201, 202, 211, 212, 301: // Layout, Zeichensatz, Zeilenumbrueche: Auswahl merken
+			if wp>>16 == 0 { // BN_CLICKED
+				if err := saveState(readOptions()); err != nil {
+					setStatus("Auswahl konnte nicht gespeichert werden: " + err.Error())
+				}
+			}
 		case idStrip:
 			stripEditor()
 		case idReload:

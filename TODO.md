@@ -9,7 +9,6 @@
 - [ ] Lange Texte / Sonderzeichen (DE: `@ € { } [ ] \ | ~`, Akzente) im Gast prüfen; `delay` ggf. anpassen
 
 ### Funktionen (Backlog aus CLAUDE.md)
-- [ ] Auswahl im Fenster (Layout, Zeichensatz, Trim) persistieren
 - [ ] Weitere Layouts: CH-DE, UK, FR
 - [ ] Eingaben des Benutzers während des Tippens: Warnhinweis oder `BlockInput` (braucht Admin)
 - [ ] Defender/EDR: signieren oder Ausnahme dokumentieren (unsigniert + globaler Tastatur-Hook)
@@ -32,3 +31,4 @@
 - [x] Fortschritt in Prozent während des Tippens (Tooltip/Titel) (2026-12-18)
 - [x] Button „Markdown/HTML entfernen" (markup.go, Tests), Codeblöcke bleiben unverändert (2026-12-18)
 - [x] Gruppenboxen innen grau statt weiß (kein WS_CLIPCHILDREN + WM_PRINTCLIENT/WM_CTLCOLOR*) (2026-12-18)
+- [x] Auswahl im Fenster merken: %APPDATA%\Paste-as-Keys\state.ini, `remember=0` schaltet ab (2026-12-18)

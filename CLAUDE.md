@@ -9,7 +9,8 @@ VMware-Konsolen und VNC-Viewer tippt – für Konsolen ohne Clipboard-Sync (VMwa
 VNC ohne Clipboard-Channel, BIOS/Bootloader/Installer). Getippt wird nur, wenn ein Ziel-Fenster
 den Fokus hat.
 
-## Stand (v1.4, 2026-12-18)
+## Stand (v1.5, 2026-12-18)
+- v1.5: Auswahl im Fenster wird gemerkt (`%APPDATA%\Paste-as-Keys\state.ini`, abschaltbar mit `remember=0`).
 - v1.4: Button „Markdown/HTML entfernen" im Editor (`markup.go`): nur auf Knopfdruck, Codeblöcke bleiben unverändert.
 - v1.3: Tray-Icon mit Status, Fortschritt, Benachrichtigung und Menü; X/Esc blenden ins Tray aus. Vom Benutzer getestet: funktioniert.
 - v1.2: Hotkey-Fenster wird Ziel (Browser-Konsolen), Menü-Maske bei Alt/Win-Hotkey, Icon. Erste Praxistests erfolgreich.
@@ -20,7 +21,9 @@ den Fokus hat.
 - „Tippen"/Strg+Enter → Fenster minimiert → Tool wartet (max. 60 s), bis ein Ziel-Fenster den Fokus hat → tippt. Esc bricht ab.
 - Zweiter Programmstart holt das Fenster der laufenden Instanz nach vorn (Mutex + Event). X-Button/Esc blenden ins Tray aus, Beenden per Button oder Tray-Menü.
 - **Tray-Icon** (v1.3): Tooltip = laufender Status inkl. Fortschritt in %, Benachrichtigung bei Ende (`notify=1`), Linksklick = Fenster, Rechtsklick = Menü (Fenster zeigen, Zwischenablage tippen, Tippen abbrechen, Beenden). Neu angelegt bei Explorer-Neustart (`TaskbarCreated`).
-- Konfiguration optional in `paste-as-keys.ini` neben der exe (Hotkey, delay, layout, encoding, trim, editor, showonstart, match=…).
+- Konfiguration optional in `paste-as-keys.ini` neben der exe (Hotkey, delay, layout, encoding, trim, editor, showonstart, match=…, menumask, notify, remember).
+- Auswahl im Fenster (Layout, Zeichensatz, Trim) wird bei jedem Klick in `%APPDATA%\Paste-as-Keys\state.ini` gespeichert (v1.5, `state.go`);
+  Startreihenfolge: Defaults → `paste-as-keys.ini` → `state.ini`. Bewusst nicht in die ini neben der exe (handgepflegt, Ordner evtl. schreibgeschützt).
 - **Wichtig: GUI und Tippen sind nie auf echtem Windows/VMware gelaufen.** Entwickelt per Cross-Compile
   unter Linux. Getestet ist nur die plattformunabhängige Logik (`go test`). Erster echter Test steht aus.
 - 2026-12-18: Entwicklung jetzt direkt unter Windows (Go 1.26 per Scoop). Erster Praxisversuch mit vSphere-Webkonsole
@@ -42,6 +45,7 @@ den Fokus hat.
 | `text.go` | **plattformunabhängig**: `cleanText`, `toLatin1`, DE/US-Tastentabellen, `planText` (Text → Tastenplan) |
 | `config.go` | **plattformunabhängig**: `options`, `config`, ini-Parser, Hotkey-Parser |
 | `markup.go` | **plattformunabhängig**: `stripMarkup` (Erkennung HTML vs. Markdown), `stripHTML`, `stripMarkdown`; Tests in `markup_test.go` |
+| `state.go` | **plattformunabhängig**: Fensterauswahl merken (`statePath`, `formatState`, `parseState`, `loadState`, `saveState` atomar); Tests in `state_test.go` |
 | `text_test.go` | Unit-Tests (laufen auf jedem OS: `go test ./...`) |
 | `winres/winres.json` + `rsrc_windows_*.syso` | Manifest (Common Controls v6, DPI „system"), Versionsinfo, Icon `APP`; erzeugt mit `go-winres make` |
 | `winres/make-icon.ps1` → `icon.ico`, `icon.png` | Icon per Skript gezeichnet (System.Drawing): Tastenkappe + Klemmbrett-Clip + `>_`, 16–256 px; danach `go-winres make` |
@@ -90,7 +94,7 @@ Hinweis: `go vet` meldet 3× „possible misuse of unsafe.Pointer" (Win32-Zeiger
 1. **Echter Praxistest** mit VMware Workstation, VMRC, VNC-Viewern (RealVNC, TightVNC, TigerVNC), noVNC im Browser; `delay` ggf. anpassen.
 2. ~~Status nur im Taskleisten-Tooltip~~ → erledigt in v1.3 (Tray-Icon). Overlay optional.
 3. Weitere Layouts (CH-DE, UK, FR) – Tabellen in `text.go` sind klein und leicht erweiterbar.
-4. Auswahl (Layout/Zeichensatz) wird nicht persistiert (nur Startwerte aus der ini).
+4. ~~Auswahl wird nicht persistiert~~ → erledigt in v1.5 (`state.ini` in %APPDATA%).
 5. Unsigniert + globaler Tastatur-Hook → Defender/EDR kann anschlagen. Ggf. signieren oder Ausnahme eintragen.
 6. Benutzer tippt während des Tippens → wird nicht blockiert (Esc bricht ab). Optional `BlockInput` (braucht Admin) oder Warnhinweis.
 7. ~~Kein Fortschrittsanzeiger~~ → erledigt in v1.3 (Prozent in Tooltip/Titel).

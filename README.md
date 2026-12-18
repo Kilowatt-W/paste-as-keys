@@ -14,7 +14,8 @@ Tippt die Zwischenablage als Tastenanschläge in VMware-/VNC-Konsolen (wenn dort
    Rechtsklick das Menü (Zwischenablage tippen, Tippen abbrechen, Beenden). X und Esc blenden das Fenster ins Tray aus.
 6. Beenden: Button „Beenden" oder Tray-Menü.
 
-Konfiguration: `paste-as-keys.ini` neben der exe (Vorlage liegt bei).
+Konfiguration: `paste-as-keys.ini` neben der exe (Vorlage liegt bei). Die Auswahl im Fenster (Layout, Zeichensatz,
+Zeilenumbrüche) merkt sich das Tool in `%APPDATA%\Paste-as-Keys\state.ini` (abschaltbar mit `remember=0`).
 
 ## Build
 `build.cmd` (benötigt Go). Details und Hintergründe: `CLAUDE.md`.

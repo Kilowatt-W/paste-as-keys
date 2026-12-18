@@ -30,6 +30,7 @@ type config struct {
 	showOnStart           bool
 	menuMask              bool // bei Alt/Win-Hotkey Dummy-Taste senden (kein Alt-Menue/Startmenue)
 	notify                bool // Windows-Benachrichtigung, wenn das Tippen endet
+	remember              bool // Fensterauswahl in %APPDATA%\Paste-as-Keys\state.ini merken
 }
 
 var cfg = config{
@@ -46,6 +47,7 @@ var cfg = config{
 	showOnStart: true,
 	menuMask:    true,
 	notify:      true,
+	remember:    true,
 }
 
 // matches prueft Prozessname (Glob) und Fenstertitel (Teilstring) gegen die konfigurierten Ziele.
@@ -168,6 +170,10 @@ func loadConfig() {
 		case "editor":
 			if b, ok := parseBool(v); ok {
 				cfg.editor = b
+			}
+		case "remember":
+			if b, ok := parseBool(v); ok {
+				cfg.remember = b
 			}
 		case "notify":
 			if b, ok := parseBool(v); ok {
