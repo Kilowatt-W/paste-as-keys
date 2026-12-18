@@ -7,6 +7,8 @@ VNC-Konsolen tippt – für Konsolen ohne Zwischenablage-Abgleich: fehlende VMwa
 Clipboard-Kanal, BIOS, Bootloader, Installer oder die vSphere-Webkonsole im Browser. Getippt wird nur,
 wenn das Ziel-Fenster den Fokus hat.
 
+**Download:** [aktuelles Release](https://github.com/Kilowatt-W/paste-as-keys/releases/latest) – entpacken, `paste-as-keys.exe` starten.
+
 - Eine einzige `.exe`, reines Go, keine Abhängigkeiten, keine Installation, keine Admin-Rechte
 - Oberfläche in Deutsch und Englisch (folgt der Windows-Anzeigesprache oder `language=de|en`)
 

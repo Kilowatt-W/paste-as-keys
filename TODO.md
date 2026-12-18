@@ -37,3 +37,4 @@
 - [x] Oberfläche und Anleitungen zweisprachig DE/EN (i18n.go, language=auto|de|en, README.md/README.de.md, LIESMICH.txt/README.txt, ini) (2026-12-18)
 - [x] Alte 1.6.0-Dateien aus dist entfernt (2026-12-18)
 - [x] Öffentliches GitHub-Repo Kilowatt-W/paste-as-keys, interner Host-Name vorher aus der Historie entfernt (2026-12-18)
+- [x] Erstes GitHub-Release v1.8.0 mit ZIP und SHA256, Download-Link in README.md/README.de.md (2026-12-18)

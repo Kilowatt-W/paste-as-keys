@@ -7,6 +7,8 @@ consoles – for consoles without clipboard sharing: missing VMware Tools, VNC w
 BIOS, boot loaders, installers, or the vSphere web console in a browser. It only types while the
 target window has the focus.
 
+**Download:** [latest release](https://github.com/Kilowatt-W/paste-as-keys/releases/latest) – unzip, start `paste-as-keys.exe`.
+
 - Single `.exe`, pure Go, no dependencies, no installation, no admin rights
 - User interface in German and English (follows the Windows display language, or `language=de|en`)
 
