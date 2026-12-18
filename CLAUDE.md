@@ -45,7 +45,7 @@ den Fokus hat.
 **keine internen Namen, Fenstertitel oder IPs in Code, Tests oder Doku übernehmen.**
 Releases: GitHub-Release je Version (Tag `vX.Y.Z`, Assets = ZIP + `.sha256` aus `release.cmd`), erstes Release v1.8.0 am 2026-12-18.
 Ablauf: Version heben → committen → `release.cmd` (exe aus sauberem Commit, `vcs.modified=false`) → `git tag -a vX.Y.Z` + push →
-`gh release create vX.Y.Z dist\\paste-as-keys-X.Y.Z.zip dist\\paste-as-keys-X.Y.Z.zip.sha256`. Release-Notes Englisch + kurzer deutscher Teil.
+`gh release create vX.Y.Z dist\paste-as-keys-X.Y.Z.zip dist\paste-as-keys-X.Y.Z.zip.sha256`. Release-Notes Englisch + kurzer deutscher Teil.
 
 ## Dateien
 | Datei | Inhalt |
