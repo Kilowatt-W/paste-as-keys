@@ -7,7 +7,8 @@ Tippt die Zwischenablage als Tastenanschläge in VMware-/VNC-Konsolen (wenn dort
 2. Text ggf. bearbeiten, Layout der VM (Deutsch/US) und Zeichensatz (UTF-8/ISO-8859-1) wählen.
    **Markdown/HTML entfernen** macht aus Markdown (z. B. aus KI-Chats) oder HTML-Quelltext reinen Text;
    Codeblöcke bleiben unverändert. „Zwischenablage neu laden" stellt das Original wieder her.
-3. **Tippen** (oder Strg+Enter) → ins VMware-/VNC-Fenster klicken → es wird getippt. **Esc** bricht ab.
+3. **Tippen** (oder Strg+Enter) → ins VMware-/VNC-Fenster klicken → es wird getippt. **Jede Taste** (auch Esc) bricht ab
+   und wird verschluckt, damit sich nichts dazwischenmischt (`abortonkey=0`: nur Esc).
 4. Der **Hotkey** (ohne ini Scroll Lock, in der mitgelieferten ini **Alt+F12**) im Ziel-Fenster öffnet das Fenster erneut und macht genau dieses Fenster zum Ziel –
    so funktionieren auch Browser-Konsolen (vSphere Web Console, noVNC). Zweiter Programmstart holt es ebenfalls nach vorn.
 5. Tray-Icon: Tooltip zeigt den Status (wartet / tippt xx % / fertig), Linksklick öffnet das Fenster,

@@ -31,6 +31,7 @@ type config struct {
 	menuMask              bool // bei Alt/Win-Hotkey Dummy-Taste senden (kein Alt-Menue/Startmenue)
 	notify                bool // Windows-Benachrichtigung, wenn das Tippen endet
 	remember              bool // Fensterauswahl in %APPDATA%\Paste-as-Keys\state.ini merken
+	abortOnKey            bool // echter Tastendruck waehrend des Tippens bricht ab (und wird verschluckt)
 }
 
 var cfg = config{
@@ -48,6 +49,7 @@ var cfg = config{
 	menuMask:    true,
 	notify:      true,
 	remember:    true,
+	abortOnKey:  true,
 }
 
 // matches prueft Prozessname (Glob) und Fenstertitel (Teilstring) gegen die konfigurierten Ziele.
@@ -65,6 +67,19 @@ func (c *config) matches(exe, title string) bool {
 		if strings.Contains(title, t) {
 			return true
 		}
+	}
+	return false
+}
+
+// isModifierVK: Shift/Strg/Alt/Win (generisch und links/rechts) sowie Feststell-/Num-/Rollen-Taste.
+// Solche Tasten loesen keinen Abbruch des Tippens aus.
+func isModifierVK(vk uint32) bool {
+	switch vk {
+	case 0x10, 0x11, 0x12, // Shift, Ctrl, Alt
+		0xA0, 0xA1, 0xA2, 0xA3, 0xA4, 0xA5, // L/R Shift, Ctrl, Alt
+		0x5B, 0x5C, // LWin, RWin
+		0x14, 0x90, 0x91: // CapsLock, NumLock, ScrollLock
+		return true
 	}
 	return false
 }
@@ -170,6 +185,10 @@ func loadConfig() {
 		case "editor":
 			if b, ok := parseBool(v); ok {
 				cfg.editor = b
+			}
+		case "abortonkey":
+			if b, ok := parseBool(v); ok {
+				cfg.abortOnKey = b
 			}
 		case "remember":
 			if b, ok := parseBool(v); ok {

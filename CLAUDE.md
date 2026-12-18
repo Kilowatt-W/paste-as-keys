@@ -9,7 +9,8 @@ VMware-Konsolen und VNC-Viewer tippt – für Konsolen ohne Clipboard-Sync (VMwa
 VNC ohne Clipboard-Channel, BIOS/Bootloader/Installer). Getippt wird nur, wenn ein Ziel-Fenster
 den Fokus hat.
 
-## Stand (v1.5, 2026-12-18)
+## Stand (v1.6, 2026-12-18)
+- v1.6: Echter Tastendruck während des Tippens bricht ab und wird verschluckt (`abortonkey=1`), Meldung mit Prozent und Grund.
 - v1.5: Auswahl im Fenster wird gemerkt (`%APPDATA%\Paste-as-Keys\state.ini`, abschaltbar mit `remember=0`).
 - v1.4: Button „Markdown/HTML entfernen" im Editor (`markup.go`): nur auf Knopfdruck, Codeblöcke bleiben unverändert.
 - v1.3: Tray-Icon mit Status, Fortschritt, Benachrichtigung und Menü; X/Esc blenden ins Tray aus. Vom Benutzer getestet: funktioniert.
@@ -96,7 +97,8 @@ Hinweis: `go vet` meldet 3× „possible misuse of unsafe.Pointer" (Win32-Zeiger
 3. Weitere Layouts (CH-DE, UK, FR) – Tabellen in `text.go` sind klein und leicht erweiterbar.
 4. ~~Auswahl wird nicht persistiert~~ → erledigt in v1.5 (`state.ini` in %APPDATA%).
 5. Unsigniert + globaler Tastatur-Hook → Defender/EDR kann anschlagen. Ggf. signieren oder Ausnahme eintragen.
-6. Benutzer tippt während des Tippens → wird nicht blockiert (Esc bricht ab). Optional `BlockInput` (braucht Admin) oder Warnhinweis.
+6. ~~Benutzer tippt dazwischen~~ → erledigt in v1.6: Hook erkennt echte (nicht injizierte) Tasten nur während der Tipp-Schleife
+   (`typingNow`), bricht ab und verschluckt die Taste. Modifikatoren ausgenommen (AltGr erzeugt evtl. ein unechtes LCtrl). Kein `BlockInput`, keine Admin-Rechte.
 7. ~~Kein Fortschrittsanzeiger~~ → erledigt in v1.3 (Prozent in Tooltip/Titel).
 
 ## Entstehung

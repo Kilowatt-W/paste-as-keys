@@ -38,6 +38,15 @@ func modsMatch() bool {
 func hookProc(nCode, wParam, lParam uintptr) uintptr {
 	if int32(nCode) >= 0 {
 		k := (*kbdLL)(unsafe.Pointer(lParam))
+		// Echter Tastendruck (nicht injiziert) waehrend des Tippens: sofort abbrechen und die Taste
+		// verschlucken, damit sie sich nicht zwischen die getippten Zeichen mischt.
+		// Modifikatoren zaehlen nicht (AltGr erzeugt u. U. ein unechtes LCtrl).
+		if typingNow.Load() && cfg.abortOnKey && k.flags&0x10 == 0 &&
+			(wParam == wmKeyDown || wParam == wmSysKeyDown) && !isModifierVK(k.vk) {
+			abortVK.Store(k.vk)
+			abortReq.Store(true)
+			return 1
+		}
 		if k.flags&0x10 == 0 && k.vk == cfg.vk { // 0x10 = injiziert (also von uns selbst)
 			isDown := wParam == wmKeyDown || wParam == wmSysKeyDown
 			isUp := wParam == wmKeyUp || wParam == wmSysKeyUp

@@ -17,6 +17,14 @@ var busy int32
 // Geschrieben im Hook (UI-Thread), gelesen in typeFlow (Goroutine).
 var target atomic.Uintptr
 
+// typingNow ist nur waehrend der eigentlichen Tipp-Schleife gesetzt (nicht beim Warten auf das
+// Ziel-Fenster - da sind Alt+Tab, Klicks usw. erwuenscht). Der Hook bricht dann bei echten Tasten ab
+// und legt die Taste in abortVK ab.
+var (
+	typingNow atomic.Bool
+	abortVK   atomic.Uint32
+)
+
 // allowed: Hotkey-Fenster oder ein per Prozessname/Titel konfiguriertes Ziel.
 func (f fgInfo) allowed() bool {
 	if f.hwnd == 0 || f.hwnd == hMain { // das eigene Fenster ist nie ein Ziel
@@ -86,6 +94,7 @@ func typeFlow(text string, o options) {
 	}
 	defer atomic.StoreInt32(&busy, 0)
 	abortReq.Store(false)
+	abortVK.Store(0)
 	stop := func() bool { return down(vkEscape) || abortReq.Load() }
 
 	text = prepare(text, o)
@@ -120,24 +129,36 @@ func typeFlow(text string, o options) {
 		return
 	}
 
-	setCaption(captionBase + " - tippt ... (Esc = Abbruch)")
-	aborted := false
+	setCaption(captionBase + " - tippt ... " + abortHint())
+	aborted, done := false, 0
 	lastShown := time.Now()
+	typingNow.Store(true)
+	defer typingNow.Store(false)
+	escSeen := false
 	for i, s := range steps {
 		if stop() {
-			aborted = true
+			aborted, escSeen = true, down(vkEscape)
 			break
 		}
+		done = i
 		pressStep(s, cfg.delay)
 		if time.Since(lastShown) > 500*time.Millisecond { // Fortschritt, gedrosselt
-			setCaption(fmt.Sprintf("%s - tippt %d %% (Esc = Abbruch)", captionBase, (i+1)*100/len(steps)))
+			setCaption(fmt.Sprintf("%s - tippt %d %% %s", captionBase, (i+1)*100/len(steps), abortHint()))
 			lastShown = time.Now()
 		}
 	}
 
+	typingNow.Store(false)
 	switch {
 	case aborted:
-		finish("abgebrochen")
+		why := "Tray-Menue"
+		switch vk := abortVK.Load(); {
+		case vk == vkEscape || (vk == 0 && escSeen):
+			why = "Esc"
+		case vk != 0:
+			why = "Tastendruck erkannt"
+		}
+		finish(fmt.Sprintf("abgebrochen bei %d %% (%s)", done*100/len(steps), why))
 	case fallback > 0:
 		finish(fmt.Sprintf("fertig (%d Zeichen nicht im Layout, Unicode-Fallback)", fallback))
 	default:
@@ -149,4 +170,11 @@ func typeFlow(text string, o options) {
 func finish(msg string) {
 	setCaption(captionBase + " - " + msg)
 	trayNotify(msg)
+}
+
+func abortHint() string {
+	if cfg.abortOnKey {
+		return "(jede Taste = Abbruch)"
+	}
+	return "(Esc = Abbruch)"
 }

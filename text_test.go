@@ -108,6 +108,19 @@ func TestHotkey(t *testing.T) {
 	}
 }
 
+func TestIsModifierVK(t *testing.T) {
+	for _, vk := range []uint32{0x10, 0xA2, 0xA5, 0x5B, 0x14} { // Shift, LCtrl, RAlt(AltGr), LWin, CapsLock
+		if !isModifierVK(vk) {
+			t.Errorf("0x%X sollte Modifikator sein", vk)
+		}
+	}
+	for _, vk := range []uint32{'A', 0x0D, 0x1B, 0x7B, 0x20} { // A, Enter, Esc, F12, Space
+		if isModifierVK(vk) {
+			t.Errorf("0x%X darf kein Modifikator sein (muss Abbruch ausloesen)", vk)
+		}
+	}
+}
+
 func TestMatches(t *testing.T) {
 	c := cfg // Standardziele
 	cases := []struct {

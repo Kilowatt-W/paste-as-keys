@@ -10,7 +10,6 @@
 
 ### Funktionen (Backlog aus CLAUDE.md)
 - [ ] Weitere Layouts: CH-DE, UK, FR
-- [ ] Eingaben des Benutzers während des Tippens: Warnhinweis oder `BlockInput` (braucht Admin)
 - [ ] Defender/EDR: signieren oder Ausnahme dokumentieren (unsigniert + globaler Tastatur-Hook)
 
 ### Bekannte Grenzen (bewusst offen)
@@ -32,3 +31,4 @@
 - [x] Button „Markdown/HTML entfernen" (markup.go, Tests), Codeblöcke bleiben unverändert (2026-12-18)
 - [x] Gruppenboxen innen grau statt weiß (kein WS_CLIPCHILDREN + WM_PRINTCLIENT/WM_CTLCOLOR*) (2026-12-18)
 - [x] Auswahl im Fenster merken: %APPDATA%\Paste-as-Keys\state.ini, `remember=0` schaltet ab (2026-12-18)
+- [x] Echter Tastendruck während des Tippens bricht ab und wird verschluckt (`abortonkey`), ohne BlockInput/Admin (2026-12-18)
