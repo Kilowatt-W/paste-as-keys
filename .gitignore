@@ -1,3 +1,4 @@
 paste-as-keys.exe
 *.test
 *.exe~
+dist/

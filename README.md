@@ -19,4 +19,5 @@ Konfiguration: `paste-as-keys.ini` neben der exe (Vorlage liegt bei). Die Auswah
 Zeilenumbrüche) merkt sich das Tool in `%APPDATA%\Paste-as-Keys\state.ini` (abschaltbar mit `remember=0`).
 
 ## Build
-`build.cmd` (benötigt Go). Details und Hintergründe: `CLAUDE.md`.
+`build.cmd` (benötigt Go). Release-Paket: `release.cmd` → `dist\paste-as-keys-<Version>.zip` (exe, ini, LIESMICH.txt)
+plus SHA256-Prüfsumme. Details und Hintergründe: `CLAUDE.md`.

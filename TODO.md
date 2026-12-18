@@ -32,3 +32,4 @@
 - [x] Gruppenboxen innen grau statt weiß (kein WS_CLIPCHILDREN + WM_PRINTCLIENT/WM_CTLCOLOR*) (2026-12-18)
 - [x] Auswahl im Fenster merken: %APPDATA%\Paste-as-Keys\state.ini, `remember=0` schaltet ab (2026-12-18)
 - [x] Echter Tastendruck während des Tippens bricht ab und wird verschluckt (`abortonkey`), ohne BlockInput/Admin (2026-12-18)
+- [x] Release-Paket: release.cmd → dist\paste-as-keys-<Version>.zip (exe, ini, LIESMICH.txt) + SHA256 (2026-12-18)

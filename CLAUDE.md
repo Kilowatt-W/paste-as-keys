@@ -50,10 +50,15 @@ den Fokus hat.
 | `text_test.go` | Unit-Tests (laufen auf jedem OS: `go test ./...`) |
 | `winres/winres.json` + `rsrc_windows_*.syso` | Manifest (Common Controls v6, DPI „system"), Versionsinfo, Icon `APP`; erzeugt mit `go-winres make` |
 | `winres/make-icon.ps1` → `icon.ico`, `icon.png` | Icon per Skript gezeichnet (System.Drawing): Tastenkappe + Klemmbrett-Clip + `>_`, 16–256 px; danach `go-winres make` |
-| `build.cmd` | Build unter Windows |
+| `build.cmd` | Build unter Windows (go-winres, vet, test, build) |
+| `release.cmd` | Release: ruft `build.cmd`, erzeugt `dist\paste-as-keys-<Version>.zip` (exe, ini, `LIESMICH.txt`) + `.sha256`; Version aus `winres.json` |
+| `LIESMICH.txt` | Kurzanleitung für Anwender (liegt im Release-ZIP) |
+| `.gitattributes` | `*.cmd` immer CRLF (cmd verträgt LF bei `goto`/Labels schlecht), Binärdateien als binary |
 
 ## Build
 Windows: `build.cmd` (installiert bei Bedarf `go-winres`, erzeugt `.syso`, testet, baut).
+Release: `release.cmd` → `dist\paste-as-keys-<Version>.zip` + `.sha256` (tar.exe/certutil, Bordmittel ab Win10). Version vorher in `winres/winres.json` heben.
+Hinweis: Skripte rufen andere Skripte mit vollem Pfad (`"%~dp0build.cmd"`), weil `NoDefaultCurrentDirectoryInExePath=1` gesetzt sein kann.
 Manuell: `go-winres make` → `go build -trimpath -ldflags "-H=windowsgui -s -w" -o paste-as-keys.exe .`
 Cross-Compile unter Linux/macOS: zusätzlich `GOOS=windows GOARCH=amd64 CGO_ENABLED=0`.
 Die `.syso`-Dateien liegen bewusst im Repo, damit `go build` auch ohne `go-winres` das Manifest einbindet.

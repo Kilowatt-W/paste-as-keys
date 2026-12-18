@@ -1,0 +1,58 @@
+Paste-as-Keys
+=============
+
+Tippt den Text der Zwischenablage als echte Tastenanschläge in VMware- und VNC-Konsolen –
+für Konsolen ohne Zwischenablage (fehlende VMware Tools, VNC ohne Clipboard, BIOS, Bootloader,
+Installer, vSphere-Webkonsole im Browser). Getippt wird nur, wenn das Ziel-Fenster den Fokus hat.
+
+Installation
+------------
+Ordner irgendwohin entpacken und paste-as-keys.exe starten. Keine Installation, keine Admin-Rechte.
+paste-as-keys.ini muss neben der exe liegen (optional, enthält die Startwerte).
+Für den Autostart: Verknüpfung zur exe in  shell:startup  ablegen.
+
+Benutzung
+---------
+1. Text kopieren.
+2. In der Konsole (VMware, VNC-Viewer oder Browser-Konsole) Alt+F12 drücken.
+   Das Fenster von Paste-as-Keys öffnet sich mit dem Text, und genau diese Konsole ist jetzt das Ziel.
+3. Text bei Bedarf bearbeiten. Unten einstellen:
+   - Tastaturlayout im Gast: Deutsch oder Englisch (US) – entscheidend ist das Layout IN der VM.
+   - Zeichensatz: UTF-8 (unverändert) oder ISO-8859-1 (typografische Anführungszeichen,
+     Gedankenstriche, € usw. werden durch einfache Zeichen ersetzt).
+   - "Markdown/HTML entfernen": macht aus Text aus KI-Chats, Wikis oder HTML-Quelltext reinen Text.
+     Codeblöcke bleiben unverändert. "Zwischenablage neu laden" stellt das Original wieder her.
+4. "Tippen" (oder Strg+Enter). Das Fenster verschwindet, die Konsole bekommt den Fokus, es wird getippt.
+   Falls nicht sofort: kurz in die Konsole klicken (max. 60 Sekunden Wartezeit).
+5. Abbrechen: JEDE Taste während des Tippens bricht ab (die Taste kommt nicht in der Konsole an).
+
+Die Auswahl (Layout, Zeichensatz, Zeilenumbrüche) merkt sich das Tool
+in %APPDATA%\Paste-as-Keys\state.ini.
+
+Tray-Icon (neben der Uhr, ggf. unter ^)
+--------------------------------------
+- Tooltip: aktueller Status (wartet / tippt 42 % / fertig / abgebrochen).
+- Linksklick: Fenster zeigen.
+- Rechtsklick: Zwischenablage tippen, Tippen abbrechen, Beenden.
+- X und Esc im Fenster blenden nur ins Tray aus. Beenden über den Button oder das Tray-Menü.
+
+Einstellungen (paste-as-keys.ini)
+---------------------------------
+hotkey=alt+f12      Tastenkombination (z. B. pause, ctrl+shift+f12, scrolllock)
+layout=de           Startwert Tastaturlayout im Gast (de/us)
+delay=12            Pause zwischen Tasten in ms – erhöhen, wenn Zeichen fehlen (z. B. 30)
+abortonkey=1        Jede Taste bricht das Tippen ab (0 = nur Esc)
+notify=1            Windows-Benachrichtigung am Ende
+remember=1          Auswahl im Fenster merken
+match=...           Weitere Ziel-Fenster dauerhaft freigeben (Prozessname oder Teil des Titels)
+Details stehen als Kommentare in der ini.
+
+Probleme
+--------
+- Es kommen keine Zeichen an: Hotkey IN der Konsole drücken, damit sie als Ziel gilt.
+- Einzelne Zeichen fehlen oder sind vertauscht: delay erhöhen; Layout im Fenster prüfen
+  (muss zum Layout in der VM passen, nicht zum eigenen PC).
+- y und z vertauscht, Sonderzeichen falsch: Layout auf Deutsch bzw. Englisch umstellen.
+- Virenscanner meldet sich: Das Tool ist nicht signiert und nutzt einen globalen Tastatur-Hook
+  (für den Hotkey). Das ist für solche Tools normal; ggf. eine Ausnahme beantragen.
+- Fenster nicht zu finden: Tray-Icon anklicken oder die exe noch einmal starten.
