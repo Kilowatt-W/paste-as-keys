@@ -31,3 +31,4 @@
 - [x] Tray-Icon: Status-Tooltip, Benachrichtigung bei Ende (`notify`), Menü mit Fenster/Tippen/Abbrechen/Beenden; X/Esc = ins Tray (2026-12-18)
 - [x] Fortschritt in Prozent während des Tippens (Tooltip/Titel) (2026-12-18)
 - [x] Button „Markdown/HTML entfernen" (markup.go, Tests), Codeblöcke bleiben unverändert (2026-12-18)
+- [x] Gruppenboxen innen grau statt weiß (kein WS_CLIPCHILDREN + WM_PRINTCLIENT/WM_CTLCOLOR*) (2026-12-18)
