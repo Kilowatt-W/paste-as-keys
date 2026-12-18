@@ -39,6 +39,11 @@ den Fokus hat.
   Danach Menü-Maske (Dummy-Taste) und Icon eingebaut – **`alt+f12` und Icon funktionieren** (vom Benutzer bestätigt).
   Offen: VMware Workstation/VMRC, noVNC. Offene Punkte stehen in `TODO.md`.
 
+## Repository
+Öffentlich auf GitHub: https://github.com/Kilowatt-W/paste-as-keys (Branch `main`, seit 2026-12-18). Keine Lizenzdatei
+(= alle Rechte vorbehalten). Vor dem ersten Push wurde ein interner Host-Name per `filter-branch` aus der Historie entfernt –
+**keine internen Namen, Fenstertitel oder IPs in Code, Tests oder Doku übernehmen.**
+
 ## Dateien
 | Datei | Inhalt |
 |---|---|
