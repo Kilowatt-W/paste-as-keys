@@ -9,7 +9,8 @@ VMware-Konsolen und VNC-Viewer tippt – für Konsolen ohne Clipboard-Sync (VMwa
 VNC ohne Clipboard-Channel, BIOS/Bootloader/Installer). Getippt wird nur, wenn ein Ziel-Fenster
 den Fokus hat.
 
-## Stand (v1.3, 2026-12-18)
+## Stand (v1.4, 2026-12-18)
+- v1.4: Button „Markdown/HTML entfernen" im Editor (`markup.go`): nur auf Knopfdruck, Codeblöcke bleiben unverändert.
 - v1.3: Tray-Icon mit Status, Fortschritt, Benachrichtigung und Menü; X/Esc blenden ins Tray aus. Vom Benutzer getestet: funktioniert.
 - v1.2: Hotkey-Fenster wird Ziel (Browser-Konsolen), Menü-Maske bei Alt/Win-Hotkey, Icon. Erste Praxistests erfolgreich.
 - Reines Go, **keine externen Abhängigkeiten**, nur `syscall` auf user32/kernel32/gdi32. Eine einzige exe.
@@ -40,6 +41,7 @@ den Fokus hat.
 | `winapi.go` | alle DLL-Procs, `SendInput`-Wrapper, Clipboard (CF_UNICODETEXT), Vordergrundfenster, Hilfsfunktionen |
 | `text.go` | **plattformunabhängig**: `cleanText`, `toLatin1`, DE/US-Tastentabellen, `planText` (Text → Tastenplan) |
 | `config.go` | **plattformunabhängig**: `options`, `config`, ini-Parser, Hotkey-Parser |
+| `markup.go` | **plattformunabhängig**: `stripMarkup` (Erkennung HTML vs. Markdown), `stripHTML`, `stripMarkdown`; Tests in `markup_test.go` |
 | `text_test.go` | Unit-Tests (laufen auf jedem OS: `go test ./...`) |
 | `winres/winres.json` + `rsrc_windows_*.syso` | Manifest (Common Controls v6, DPI „system"), Versionsinfo, Icon `APP`; erzeugt mit `go-winres make` |
 | `winres/make-icon.ps1` → `icon.ico`, `icon.png` | Icon per Skript gezeichnet (System.Drawing): Tastenkappe + Klemmbrett-Clip + `>_`, 16–256 px; danach `go-winres make` |
@@ -72,6 +74,9 @@ Hinweis: `go vet` meldet 3× „possible misuse of unsafe.Pointer" (Win32-Zeiger
 - **„ISO-8859-1" bedeutet Zeichenreduktion, keine Byte-Kodierung:** Getippt werden Tasten, den Zeichensatz bestimmt die Locale der VM.
   ISO ersetzt Nicht-Latin-1-Zeichen („ “ → `"`, – → `-`, € → `EUR`, … → `...`, Rest `?`).
 - **Klartext:** gelesen wird nur `CF_UNICODETEXT`; zusätzlich `cleanText` (Zero-Width, Soft-Hyphen, BOM, NBSP→Space, Steuerzeichen raus, Zeilenenden vereinheitlicht).
+- **Markdown/HTML entfernen nur per Button, nie automatisch:** In Shell-Skripten wäre `# Kommentar` sonst eine „Überschrift". Codeblöcke (``` / ~~~) bleiben
+  Zeichen für Zeichen erhalten, Inline-Code verliert nur die Backticks. `\\` ist kein Escape (UNC-Pfade). HTML gilt ab zwei bekannten Tags;
+  `<pre>` behält Leerzeichen, `<script>`/`<style>`/`<head>` fliegen samt Inhalt raus, Entities werden dekodiert.
 - **Zielerkennung:** (a) das Fenster, in dem zuletzt der Hotkey gedrückt wurde (`target`, seit 2026-12-18), oder
   (b) Prozessname (Glob, z. B. `vncviewer*.exe`) bzw. Titelteil (`vmware`, `vnc`, `novnc`); `match=*` = überall.
   Das eigene Fenster ist nie Ziel. Grund für (a): Die vSphere-Webkonsole im Browser hat als Titel nur den VM-Namen

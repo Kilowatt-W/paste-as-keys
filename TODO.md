@@ -9,10 +9,6 @@
 - [ ] Lange Texte / Sonderzeichen (DE: `@ € { } [ ] \ | ~`, Akzente) im Gast prüfen; `delay` ggf. anpassen
 
 ### Funktionen (Backlog aus CLAUDE.md)
-- [ ] Markdown/HTML entfernen → reiner Text (z. B. Befehle aus KI-Chats, Wikis, HTML-Quelltext). Vorschlag: Button im Editor
-      statt Automatik (sonst werden `#`-Kommentare in Shell-Skripten zu „Überschriften" und gelöscht); Codeblöcke
-      unverändert lassen, nur Zäune entfernen; HTML: Tags raus, `<br>`/`</p>` → Zeilenumbruch, Entities dekodieren,
-      `<script>`/`<style>` samt Inhalt weg. Logik plattformunabhängig in `text.go` mit Tests.
 - [ ] Auswahl im Fenster (Layout, Zeichensatz, Trim) persistieren
 - [ ] Weitere Layouts: CH-DE, UK, FR
 - [ ] Eingaben des Benutzers während des Tippens: Warnhinweis oder `BlockInput` (braucht Admin)
@@ -34,3 +30,4 @@
 - [x] Git-Repo angelegt, erster Commit `Paste-as-Keys v1.2.0` (2026-12-18)
 - [x] Tray-Icon: Status-Tooltip, Benachrichtigung bei Ende (`notify`), Menü mit Fenster/Tippen/Abbrechen/Beenden; X/Esc = ins Tray (2026-12-18)
 - [x] Fortschritt in Prozent während des Tippens (Tooltip/Titel) (2026-12-18)
+- [x] Button „Markdown/HTML entfernen" (markup.go, Tests), Codeblöcke bleiben unverändert (2026-12-18)

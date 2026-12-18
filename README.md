@@ -5,6 +5,8 @@ Tippt die Zwischenablage als Tastenanschläge in VMware-/VNC-Konsolen (wenn dort
 ## Benutzung
 1. `paste-as-keys.exe` starten – Fenster zeigt die Zwischenablage als Klartext.
 2. Text ggf. bearbeiten, Layout der VM (Deutsch/US) und Zeichensatz (UTF-8/ISO-8859-1) wählen.
+   **Markdown/HTML entfernen** macht aus Markdown (z. B. aus KI-Chats) oder HTML-Quelltext reinen Text;
+   Codeblöcke bleiben unverändert. „Zwischenablage neu laden" stellt das Original wieder her.
 3. **Tippen** (oder Strg+Enter) → ins VMware-/VNC-Fenster klicken → es wird getippt. **Esc** bricht ab.
 4. Der **Hotkey** (ohne ini Scroll Lock, in der mitgelieferten ini **Alt+F12**) im Ziel-Fenster öffnet das Fenster erneut und macht genau dieses Fenster zum Ziel –
    so funktionieren auch Browser-Konsolen (vSphere Web Console, noVNC). Zweiter Programmstart holt es ebenfalls nach vorn.

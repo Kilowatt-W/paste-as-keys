@@ -48,6 +48,7 @@ const (
 	idReload = 101
 	idSend   = 102
 	idQuit   = 103
+	idStrip  = 104
 )
 
 type wndClassEx struct {
@@ -80,7 +81,7 @@ type msgT struct {
 var (
 	hInst, hMain, hEdit, hStatus, hLabel    uintptr
 	hGrpLay, hGrpEnc, hDE, hUS, hUTF8, hISO uintptr
-	hTrim, hReload, hSend, hQuit            uintptr
+	hTrim, hReload, hSend, hStrip, hQuit    uintptr
 	fontUI, fontMono                        uintptr
 	dpi                                     = 96
 	lastSeq                                 uintptr
@@ -136,7 +137,7 @@ func createMainWindow() bool {
 		return false
 	}
 
-	w, h := sc(660), sc(540)
+	w, h := sc(780), sc(540)
 	sw, _, _ := pGetSystemMetrics.Call(0)
 	sh, _, _ := pGetSystemMetrics.Call(1)
 	x, y := (int(sw)-w)/2, (int(sh)-h)/2
@@ -166,6 +167,7 @@ func createMainWindow() bool {
 	hTrim = mk("BUTTON", "Abschliessende Zeilenumbrueche entfernen (kein Enter am Ende)", bsAutoCheckBox|wsTabStop, 0, 301, fontUI)
 	hReload = mk("BUTTON", "Zwischenablage neu laden", wsTabStop, 0, idReload, fontUI)
 	hSend = mk("BUTTON", "Tippen  (Strg+Enter)", bsDefPushButton|wsTabStop, 0, idSend, fontUI)
+	hStrip = mk("BUTTON", "Markdown/HTML entfernen", wsTabStop, 0, idStrip, fontUI)
 	hQuit = mk("BUTTON", "Beenden", wsTabStop, 0, idQuit, fontUI)
 	hStatus = mk("STATIC", "", ssEndEllipsis, 0, 0, fontUI)
 
@@ -215,6 +217,7 @@ func layoutControls() {
 	move(hTrim, m, chkY, w-2*m, chkH)
 	move(hReload, m, btnY, sc(170), btnH)
 	move(hSend, m+sc(170)+gap, btnY, sc(190), btnH)
+	move(hStrip, m+sc(360)+2*gap, btnY, sc(200), btnH)
 	move(hQuit, w-m-sc(100), btnY, sc(100), btnH)
 	move(hStatus, m, statusY, w-2*m, statusH)
 }
@@ -286,6 +289,21 @@ func loadClipboard(force bool) {
 		utf8.RuneCountInString(t), strings.Count(t, "\n")+1))
 }
 
+// stripEditor entfernt Markdown/HTML aus dem Editor-Text (nur auf Knopfdruck).
+// "Zwischenablage neu laden" stellt das Original wieder her.
+func stripEditor() {
+	t, kind := stripMarkup(getEditText())
+	if kind == "" {
+		setStatus("Kein Markdown/HTML gefunden - Text unveraendert.")
+		return
+	}
+	t = cleanText(t)
+	setText(hEdit, strings.ReplaceAll(t, "\n", "\r\n"))
+	setStatus(fmt.Sprintf("%s entfernt: %d Zeichen, %d Zeilen. Original: \"Zwischenablage neu laden\".",
+		kind, utf8.RuneCountInString(t), strings.Count(t, "\n")+1))
+	pSetFocus.Call(hEdit)
+}
+
 // ---------------------------------------------------------------- Aktionen
 
 func showEditor() {
@@ -330,10 +348,12 @@ func wndProc(hwnd, msg, wp, lp uintptr) uintptr {
 		layoutControls()
 		return 0
 	case wmGetMinMaxInfo:
-		*(*[2]int32)(unsafe.Pointer(lp + 24)) = [2]int32{int32(sc(580)), int32(sc(480))} // ptMinTrackSize
+		*(*[2]int32)(unsafe.Pointer(lp + 24)) = [2]int32{int32(sc(720)), int32(sc(480))} // ptMinTrackSize
 		return 0
 	case wmCommand:
 		switch wp & 0xFFFF {
+		case idStrip:
+			stripEditor()
 		case idReload:
 			loadClipboard(true)
 		case idSend:
