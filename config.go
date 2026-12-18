@@ -29,6 +29,7 @@ type config struct {
 	editor                bool // Hotkey oeffnet das Editor-Fenster (sonst direkt tippen)
 	showOnStart           bool
 	menuMask              bool // bei Alt/Win-Hotkey Dummy-Taste senden (kein Alt-Menue/Startmenue)
+	notify                bool // Windows-Benachrichtigung, wenn das Tippen endet
 }
 
 var cfg = config{
@@ -44,6 +45,7 @@ var cfg = config{
 	editor:      true,
 	showOnStart: true,
 	menuMask:    true,
+	notify:      true,
 }
 
 // matches prueft Prozessname (Glob) und Fenstertitel (Teilstring) gegen die konfigurierten Ziele.
@@ -166,6 +168,10 @@ func loadConfig() {
 		case "editor":
 			if b, ok := parseBool(v); ok {
 				cfg.editor = b
+			}
+		case "notify":
+			if b, ok := parseBool(v); ok {
+				cfg.notify = b
 			}
 		case "menumask":
 			if b, ok := parseBool(v); ok {

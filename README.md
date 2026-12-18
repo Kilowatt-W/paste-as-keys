@@ -6,9 +6,11 @@ Tippt die Zwischenablage als Tastenanschläge in VMware-/VNC-Konsolen (wenn dort
 1. `paste-as-keys.exe` starten – Fenster zeigt die Zwischenablage als Klartext.
 2. Text ggf. bearbeiten, Layout der VM (Deutsch/US) und Zeichensatz (UTF-8/ISO-8859-1) wählen.
 3. **Tippen** (oder Strg+Enter) → ins VMware-/VNC-Fenster klicken → es wird getippt. **Esc** bricht ab.
-4. **Scroll Lock** im Ziel-Fenster öffnet das Fenster erneut und macht genau dieses Fenster zum Ziel –
+4. Der **Hotkey** (ohne ini Scroll Lock, in der mitgelieferten ini **Alt+F12**) im Ziel-Fenster öffnet das Fenster erneut und macht genau dieses Fenster zum Ziel –
    so funktionieren auch Browser-Konsolen (vSphere Web Console, noVNC). Zweiter Programmstart holt es ebenfalls nach vorn.
-5. Beenden: Button „Beenden".
+5. Tray-Icon: Tooltip zeigt den Status (wartet / tippt xx % / fertig), Linksklick öffnet das Fenster,
+   Rechtsklick das Menü (Zwischenablage tippen, Tippen abbrechen, Beenden). X und Esc blenden das Fenster ins Tray aus.
+6. Beenden: Button „Beenden" oder Tray-Menü.
 
 Konfiguration: `paste-as-keys.ini` neben der exe (Vorlage liegt bei).
 

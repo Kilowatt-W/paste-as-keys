@@ -9,8 +9,6 @@
 - [ ] Lange Texte / Sonderzeichen (DE: `@ € { } [ ] \ | ~`, Akzente) im Gast prüfen; `delay` ggf. anpassen
 
 ### Funktionen (Backlog aus CLAUDE.md)
-- [ ] Status (wartet / tippt / fertig) sichtbar machen: Tray-Icon mit Menü (Fenster zeigen, Beenden) oder kleines Overlay – bisher nur Titel/Taskleisten-Tooltip
-- [ ] Fortschrittsanzeige bei langen Texten
 - [ ] Auswahl im Fenster (Layout, Zeichensatz, Trim) persistieren
 - [ ] Weitere Layouts: CH-DE, UK, FR
 - [ ] Eingaben des Benutzers während des Tippens: Warnhinweis oder `BlockInput` (braucht Admin)
@@ -30,3 +28,5 @@
 - [x] Version 1.2.0 (winres.json, Ressourcen neu erzeugt) (2026-12-18)
 - [x] `build.cmd` komplett unter Windows durchgelaufen; wechselt jetzt ins eigene Verzeichnis (2026-12-18)
 - [x] Git-Repo angelegt, erster Commit `Paste-as-Keys v1.2.0` (2026-12-18)
+- [x] Tray-Icon: Status-Tooltip, Benachrichtigung bei Ende (`notify`), Menü mit Fenster/Tippen/Abbrechen/Beenden; X/Esc = ins Tray (2026-12-18)
+- [x] Fortschritt in Prozent während des Tippens (Tooltip/Titel) (2026-12-18)

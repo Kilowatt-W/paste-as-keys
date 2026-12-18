@@ -9,14 +9,16 @@ VMware-Konsolen und VNC-Viewer tippt – für Konsolen ohne Clipboard-Sync (VMwa
 VNC ohne Clipboard-Channel, BIOS/Bootloader/Installer). Getippt wird nur, wenn ein Ziel-Fenster
 den Fokus hat.
 
-## Stand (v1.2, 2026-12-18)
+## Stand (v1.3, 2026-12-18)
+- v1.3: Tray-Icon mit Status, Fortschritt, Benachrichtigung und Menü; X/Esc blenden ins Tray aus.
 - v1.2: Hotkey-Fenster wird Ziel (Browser-Konsolen), Menü-Maske bei Alt/Win-Hotkey, Icon. Erste Praxistests erfolgreich.
 - Reines Go, **keine externen Abhängigkeiten**, nur `syscall` auf user32/kernel32/gdi32. Eine einzige exe.
 - Läuft **resident** im Hintergrund, Fenster per Hotkey (Standard: Scroll Lock im Ziel-Fenster).
 - Editor-Fenster (Win32, ohne GUI-Bibliothek): Zwischenablage als Klartext, editierbar;
   Radios Layout DE/US und Zeichensatz UTF-8/ISO-8859-1; Checkbox „abschließende Zeilenumbrüche entfernen".
 - „Tippen"/Strg+Enter → Fenster minimiert → Tool wartet (max. 60 s), bis ein Ziel-Fenster den Fokus hat → tippt. Esc bricht ab.
-- Zweiter Programmstart holt das Fenster der laufenden Instanz nach vorn (Mutex + Event). X-Button minimiert nur, Beenden per Button.
+- Zweiter Programmstart holt das Fenster der laufenden Instanz nach vorn (Mutex + Event). X-Button/Esc blenden ins Tray aus, Beenden per Button oder Tray-Menü.
+- **Tray-Icon** (v1.3): Tooltip = laufender Status inkl. Fortschritt in %, Benachrichtigung bei Ende (`notify=1`), Linksklick = Fenster, Rechtsklick = Menü (Fenster zeigen, Zwischenablage tippen, Tippen abbrechen, Beenden). Neu angelegt bei Explorer-Neustart (`TaskbarCreated`).
 - Konfiguration optional in `paste-as-keys.ini` neben der exe (Hotkey, delay, layout, encoding, trim, editor, showonstart, match=…).
 - **Wichtig: GUI und Tippen sind nie auf echtem Windows/VMware gelaufen.** Entwickelt per Cross-Compile
   unter Linux. Getestet ist nur die plattformunabhängige Logik (`go test`). Erster echter Test steht aus.
@@ -33,6 +35,7 @@ den Fokus hat.
 |---|---|
 | `main.go` | Einstieg, Low-Level-Tastatur-Hook (Hotkey), Single-Instance, Message-Loop (Strg+Enter, Strg+A) |
 | `gui.go` | Fenster, Controls, Layout (DPI-skaliert), `wndProc`, Zwischenablage→Editor, `startSend` |
+| `tray.go` | Tray-Icon (`Shell_NotifyIconW`, NOTIFYICONDATAW 976 Bytes x64), Tooltip/Benachrichtigung, Kontextmenü, `quit` |
 | `typing.go` | `typeFlow` (auf Fokus warten, tippen, Esc-Abbruch), `pressStep`, Ziel-Fenster-Erkennung (`allowed`) |
 | `winapi.go` | alle DLL-Procs, `SendInput`-Wrapper, Clipboard (CF_UNICODETEXT), Vordergrundfenster, Hilfsfunktionen |
 | `text.go` | **plattformunabhängig**: `cleanText`, `toLatin1`, DE/US-Tastentabellen, `planText` (Text → Tastenplan) |
@@ -78,12 +81,12 @@ Hinweis: `go vet` meldet 3× „possible misuse of unsafe.Pointer" (Win32-Zeiger
 
 ## Bekannte Schwächen / Ideen (Backlog)
 1. **Echter Praxistest** mit VMware Workstation, VMRC, VNC-Viewern (RealVNC, TightVNC, TigerVNC), noVNC im Browser; `delay` ggf. anpassen.
-2. Status (wartet / tippt / fertig) ist nur im Taskleisten-Tooltip sichtbar → kleines Overlay oder Tray-Icon mit Menü (Beenden, Fenster zeigen).
+2. ~~Status nur im Taskleisten-Tooltip~~ → erledigt in v1.3 (Tray-Icon). Overlay optional.
 3. Weitere Layouts (CH-DE, UK, FR) – Tabellen in `text.go` sind klein und leicht erweiterbar.
 4. Auswahl (Layout/Zeichensatz) wird nicht persistiert (nur Startwerte aus der ini).
 5. Unsigniert + globaler Tastatur-Hook → Defender/EDR kann anschlagen. Ggf. signieren oder Ausnahme eintragen.
 6. Benutzer tippt während des Tippens → wird nicht blockiert (Esc bricht ab). Optional `BlockInput` (braucht Admin) oder Warnhinweis.
-7. Sehr lange Texte: kein Fortschrittsanzeiger.
+7. ~~Kein Fortschrittsanzeiger~~ → erledigt in v1.3 (Prozent in Tooltip/Titel).
 
 ## Entstehung
 Anfrage: „Kleines Copy-and-Paste-Tool, das Text auch in VMware-Konsole/VNC einfügen kann – nur tippen, wenn der Fokus im Konsolenfenster ist."

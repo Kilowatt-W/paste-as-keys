@@ -85,10 +85,12 @@ func typeFlow(text string, o options) {
 		return
 	}
 	defer atomic.StoreInt32(&busy, 0)
+	abortReq.Store(false)
+	stop := func() bool { return down(vkEscape) || abortReq.Load() }
 
 	text = prepare(text, o)
 	if text == "" {
-		setCaption(captionBase + " - nichts zu tippen")
+		finish("nichts zu tippen")
 		setStatus("Nichts zu tippen (Text leer).")
 		return
 	}
@@ -98,12 +100,12 @@ func typeFlow(text string, o options) {
 	waitUntil(func() bool { return !down(vkEscape) }, time.Second)
 	deadline := time.Now().Add(60 * time.Second)
 	for !foreground().allowed() {
-		if down(vkEscape) {
-			setCaption(captionBase + " - abgebrochen")
+		if stop() {
+			finish("abgebrochen")
 			return
 		}
 		if time.Now().After(deadline) {
-			setCaption(captionBase + " - Zeitueberschreitung: kein Ziel-Fenster")
+			finish("Zeitueberschreitung: kein Ziel-Fenster")
 			return
 		}
 		time.Sleep(100 * time.Millisecond)
@@ -114,26 +116,37 @@ func typeFlow(text string, o options) {
 	}, 3*time.Second)
 	time.Sleep(250 * time.Millisecond)
 	if !foreground().allowed() {
-		setCaption(captionBase + " - Fokus verloren, nichts getippt")
+		finish("Fokus verloren, nichts getippt")
 		return
 	}
 
 	setCaption(captionBase + " - tippt ... (Esc = Abbruch)")
 	aborted := false
-	for _, s := range steps {
-		if down(vkEscape) {
+	lastShown := time.Now()
+	for i, s := range steps {
+		if stop() {
 			aborted = true
 			break
 		}
 		pressStep(s, cfg.delay)
+		if time.Since(lastShown) > 500*time.Millisecond { // Fortschritt, gedrosselt
+			setCaption(fmt.Sprintf("%s - tippt %d %% (Esc = Abbruch)", captionBase, (i+1)*100/len(steps)))
+			lastShown = time.Now()
+		}
 	}
 
 	switch {
 	case aborted:
-		setCaption(captionBase + " - abgebrochen")
+		finish("abgebrochen")
 	case fallback > 0:
-		setCaption(fmt.Sprintf("%s - fertig (%d Zeichen nicht im Layout, Unicode-Fallback)", captionBase, fallback))
+		finish(fmt.Sprintf("fertig (%d Zeichen nicht im Layout, Unicode-Fallback)", fallback))
 	default:
-		setCaption(fmt.Sprintf("%s - fertig (%d Zeichen)", captionBase, utf8.RuneCountInString(text)))
+		finish(fmt.Sprintf("fertig (%d Zeichen)", utf8.RuneCountInString(text)))
 	}
+}
+
+// finish meldet das Ende des Tippens in Titel, Tray-Tooltip und (notify=1) als Benachrichtigung.
+func finish(msg string) {
+	setCaption(captionBase + " - " + msg)
+	trayNotify(msg)
 }

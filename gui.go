@@ -123,11 +123,12 @@ func createMainWindow() bool {
 		h, _, _ := pLoadImage.Call(hInst, u16("APP"), 1 /*IMAGE_ICON*/, cx, cy, 0)
 		return h
 	}
+	hIconSmall = loadIcon(49, 50) // SM_CXSMICON, SM_CYSMICON - auch fuers Tray
 	wc := wndClassEx{
 		style: 3, wndProc: wndProcCb, instance: hInst, cursor: cur,
 		icon:       loadIcon(11, 12), // SM_CXICON, SM_CYICON
-		iconSm:     loadIcon(49, 50), // SM_CXSMICON, SM_CYSMICON
-		background: 16,               // COLOR_BTNFACE+1
+		iconSm:     hIconSmall,
+		background: 16, // COLOR_BTNFACE+1
 		className:  u16("PasteAsKeysWnd"),
 	}
 	wc.size = uint32(unsafe.Sizeof(wc))
@@ -257,10 +258,12 @@ func setStatus(s string) {
 	}
 }
 
+// setCaption setzt Fenstertitel und Tray-Tooltip (Status).
 func setCaption(s string) {
 	if hMain != 0 {
 		setText(hMain, s)
 	}
+	traySetTip(s)
 }
 
 func getEditText() string {
@@ -299,6 +302,16 @@ func showEditor() {
 
 func minimizeEditor() { pShowWindow.Call(hMain, 6) } // SW_MINIMIZE
 
+// hideEditor blendet das Fenster aus (nur noch im Tray). Ohne Tray-Icon nur minimieren,
+// sonst waere das Programm unsichtbar.
+func hideEditor() {
+	if trayOn {
+		pShowWindow.Call(hMain, 0) // SW_HIDE
+	} else {
+		minimizeEditor()
+	}
+}
+
 func startSend() {
 	text := getEditText()
 	o := readOptions()
@@ -326,19 +339,31 @@ func wndProc(hwnd, msg, wp, lp uintptr) uintptr {
 		case idSend:
 			startSend()
 		case idQuit:
-			pPostQuitMessage.Call(0)
-		case idCancel:
-			minimizeEditor()
+			quit()
+		case idCancel: // Esc im Fenster
+			hideEditor()
 		}
 		return 0
 	case wmShowEditor:
 		showEditor()
 		return 0
 	case wmClose:
-		minimizeEditor() // X blendet nur aus; beenden per Button
+		hideEditor() // X blendet nur aus (ins Tray); beenden per Button oder Tray-Menue
+		return 0
+	case wmTray:
+		switch lp & 0xFFFF {
+		case wmLButtonUp:
+			showEditor()
+		case wmRButtonUp:
+			trayMenu()
+		}
 		return 0
 	case wmDestroy:
-		pPostQuitMessage.Call(0)
+		quit()
+		return 0
+	}
+	if wmTaskbarMade != 0 && msg == wmTaskbarMade {
+		trayAdd() // Explorer neu gestartet
 		return 0
 	}
 	r, _, _ := pDefWindowProc.Call(hwnd, msg, wp, lp)

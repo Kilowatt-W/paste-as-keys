@@ -95,6 +95,10 @@ func main() {
 		return
 	}
 
+	trayTip = captionBase + " - Hotkey: " + cfg.hotkeyText
+	trayInit()
+	defer trayRemove()
+
 	ev, _, _ := pCreateEvent.Call(0, 0, 0, uintptr(unsafe.Pointer(evn)))
 	go func() {
 		for {
