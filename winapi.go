@@ -36,6 +36,8 @@ var (
 	pSetForegroundWindow        = user32.NewProc("SetForegroundWindow")
 	pSetFocus                   = user32.NewProc("SetFocus")
 	pGetClientRect              = user32.NewProc("GetClientRect")
+	pFillRect                   = user32.NewProc("FillRect")
+	pGetSysColorBrush           = user32.NewProc("GetSysColorBrush")
 	pMoveWindow                 = user32.NewProc("MoveWindow")
 	pGetForegroundWindow        = user32.NewProc("GetForegroundWindow")
 	pGetWindowThreadProcessId   = user32.NewProc("GetWindowThreadProcessId")
@@ -69,6 +71,7 @@ var (
 
 	pCreateFont    = gdi32.NewProc("CreateFontW")
 	pGetDeviceCaps = gdi32.NewProc("GetDeviceCaps")
+	pSetBkMode     = gdi32.NewProc("SetBkMode")
 
 	pGetModuleHandle           = kernel32.NewProc("GetModuleHandleW")
 	pOpenProcess               = kernel32.NewProc("OpenProcess")

@@ -60,6 +60,8 @@ Hinweis: `go vet` meldet 3× „possible misuse of unsafe.Pointer" (Win32-Zeiger
 - Tippen läuft in einer Goroutine (`typeFlow`), Statusanzeige per `SetWindowText` von dort (SendMessage über Thread-Grenzen, UI-Thread pumpt).
 - Eigene Eingaben (`SendInput`) tragen `LLKHF_INJECTED` und werden im Hook ignoriert.
 - Zwischenablage wird nur neu geladen, wenn sich `GetClipboardSequenceNumber` geändert hat (Bearbeitung im Fenster bleibt erhalten); Button „neu laden" erzwingt.
+- **Fensterhintergrund:** Hauptfenster ohne `WS_CLIPCHILDREN`, und `wndProc` beantwortet `WM_ERASEBKGND`/`WM_PRINTCLIENT`/`WM_CTLCOLORSTATIC`/`WM_CTLCOLORBTN`
+  mit `COLOR_BTNFACE`. Beides nötig, sonst sind die Gruppenboxen (Common Controls v6) innen weiß (per Pixelmessung geprüft, 2026-12-18).
 
 ## Entscheidungen (und warum)
 - **Scancodes statt Unicode-Events:** VMware/VNC ignorieren `KEYEVENTF_UNICODE` meist. Unicode nur als Fallback für Zeichen, die im Layout fehlen.

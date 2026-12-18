@@ -15,12 +15,16 @@ const (
 	wmSize          = 0x0005
 	wmClose         = 0x0010
 	wmGetMinMaxInfo = 0x0024
+	wmEraseBkgnd    = 0x0014
+	wmPrintClient   = 0x0318
+	wmCtlColorBtn   = 0x0135
+	wmCtlColorStat  = 0x0138
 	wmSetFont       = 0x0030
 	wmCommand       = 0x0111
 	wmShowEditor    = 0x8001 // WM_APP+1: Editor-Fenster zeigen
 
 	wsOverlappedWindow = 0x00CF0000
-	wsClipChildren     = 0x02000000
+	wsClipChildren     = 0x02000000 // NICHT verwenden: Gruppenboxen malen ihr Inneres nicht selbst (sonst weiss)
 	wsChild            = 0x40000000
 	wsVisible          = 0x10000000
 	wsTabStop          = 0x00010000
@@ -148,7 +152,7 @@ func createMainWindow() bool {
 		y = 0
 	}
 	hMain, _, _ = pCreateWindowEx.Call(0, u16("PasteAsKeysWnd"), u16(captionBase),
-		uintptr(wsOverlappedWindow|wsClipChildren), uintptr(x), uintptr(y), uintptr(w), uintptr(h),
+		uintptr(wsOverlappedWindow), uintptr(x), uintptr(y), uintptr(w), uintptr(h),
 		0, 0, hInst, 0)
 	if hMain == 0 {
 		return false
@@ -347,6 +351,19 @@ func wndProc(hwnd, msg, wp, lp uintptr) uintptr {
 	case wmSize:
 		layoutControls()
 		return 0
+	// Hintergrund einheitlich in Fensterfarbe (COLOR_BTNFACE): Die Gruppenboxen (Common Controls v6)
+	// holen ihr Inneres per WM_PRINTCLIENT/WM_CTLCOLORSTATIC vom Elternfenster - DefWindowProc malt
+	// bei WM_PRINTCLIENT nichts, das Innere blieb weiss.
+	case wmEraseBkgnd, wmPrintClient:
+		var rc rect
+		pGetClientRect.Call(hwnd, uintptr(unsafe.Pointer(&rc)))
+		br, _, _ := pGetSysColorBrush.Call(15) // COLOR_BTNFACE
+		pFillRect.Call(wp, uintptr(unsafe.Pointer(&rc)), br)
+		return 1
+	case wmCtlColorStat, wmCtlColorBtn:
+		pSetBkMode.Call(wp, 1) // TRANSPARENT: Text ohne eigenen Hintergrundbalken
+		br, _, _ := pGetSysColorBrush.Call(15)
+		return br
 	case wmGetMinMaxInfo:
 		*(*[2]int32)(unsafe.Pointer(lp + 24)) = [2]int32{int32(sc(720)), int32(sc(480))} // ptMinTrackSize
 		return 0
