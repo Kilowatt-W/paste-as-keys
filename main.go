@@ -105,7 +105,7 @@ func main() {
 		return
 	}
 
-	trayTip = captionBase + " - Hotkey: " + cfg.hotkeyText
+	trayTip = captionBase + " " + appVersion + " - Hotkey: " + cfg.hotkeyText
 	trayInit()
 	defer trayRemove()
 

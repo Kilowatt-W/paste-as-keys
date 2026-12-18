@@ -9,7 +9,8 @@ VMware-Konsolen und VNC-Viewer tippt – für Konsolen ohne Clipboard-Sync (VMwa
 VNC ohne Clipboard-Channel, BIOS/Bootloader/Installer). Getippt wird nur, wenn ein Ziel-Fenster
 den Fokus hat.
 
-## Stand (v1.6, 2026-12-18)
+## Stand (v1.7, 2026-12-18)
+- v1.7: Version und „Copyright (c) 2026 kw-world.net" im Tray-Menü (Kopfzeilen), Version im Tooltip, Copyright/Firma in den exe-Eigenschaften.
 - v1.6: Echter Tastendruck während des Tippens bricht ab und wird verschluckt (`abortonkey=1`), Meldung mit Prozent und Grund. Vom Benutzer getestet: funktioniert.
 - v1.5: Auswahl im Fenster wird gemerkt (`%APPDATA%\Paste-as-Keys\state.ini`, abschaltbar mit `remember=0`).
 - v1.4: Button „Markdown/HTML entfernen" im Editor (`markup.go`): nur auf Knopfdruck, Codeblöcke bleiben unverändert.
@@ -52,6 +53,7 @@ den Fokus hat.
 | `winres/make-icon.ps1` → `icon.ico`, `icon.png` | Icon per Skript gezeichnet (System.Drawing): Tastenkappe + Klemmbrett-Clip + `>_`, 16–256 px; danach `go-winres make` |
 | `build.cmd` | Build unter Windows (go-winres, vet, test, build) |
 | `release.cmd` | Release: ruft `build.cmd`, erzeugt `dist\paste-as-keys-<Version>.zip` (exe, ini, `LIESMICH.txt`) + `.sha256`; Version aus `winres.json` |
+| `version.go` | `appVersion`, `appCopyright` (Tray). **Version heben = `version.go` + `winres/winres.json`**; `version_test.go` schlägt fehl, wenn sie auseinanderlaufen |
 | `LIESMICH.txt` | Kurzanleitung für Anwender (liegt im Release-ZIP) |
 | `.gitattributes` | `*.cmd` immer CRLF (cmd verträgt LF bei `goto`/Labels schlecht), Binärdateien als binary |
 

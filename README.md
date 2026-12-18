@@ -21,3 +21,6 @@ Zeilenumbrüche) merkt sich das Tool in `%APPDATA%\Paste-as-Keys\state.ini` (abs
 ## Build
 `build.cmd` (benötigt Go). Release-Paket: `release.cmd` → `dist\paste-as-keys-<Version>.zip` (exe, ini, LIESMICH.txt)
 plus SHA256-Prüfsumme. Details und Hintergründe: `CLAUDE.md`.
+
+---
+Copyright (c) 2026 kw-world.net

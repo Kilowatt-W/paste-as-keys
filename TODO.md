@@ -33,3 +33,4 @@
 - [x] Auswahl im Fenster merken: %APPDATA%\Paste-as-Keys\state.ini, `remember=0` schaltet ab (2026-12-18)
 - [x] Echter Tastendruck während des Tippens bricht ab und wird verschluckt (`abortonkey`), ohne BlockInput/Admin (2026-12-18)
 - [x] Release-Paket: release.cmd → dist\paste-as-keys-<Version>.zip (exe, ini, LIESMICH.txt) + SHA256 (2026-12-18)
+- [x] Version und Copyright (c) 2026 kw-world.net im Tray-Menü, Tooltip und in den exe-Eigenschaften; version_test.go hält Code und winres.json synchron (2026-12-18)

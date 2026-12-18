@@ -1,5 +1,6 @@
 Paste-as-Keys
 =============
+Copyright (c) 2026 kw-world.net – Version siehe Tray-Menü (Rechtsklick) oder Dateieigenschaften der exe.
 
 Tippt den Text der Zwischenablage als echte Tastenanschläge in VMware- und VNC-Konsolen –
 für Konsolen ohne Zwischenablage (fehlende VMware Tools, VNC ohne Clipboard, BIOS, Bootloader,
@@ -33,7 +34,7 @@ Tray-Icon (neben der Uhr, ggf. unter ^)
 --------------------------------------
 - Tooltip: aktueller Status (wartet / tippt 42 % / fertig / abgebrochen).
 - Linksklick: Fenster zeigen.
-- Rechtsklick: Zwischenablage tippen, Tippen abbrechen, Beenden.
+- Rechtsklick: Menü mit Version und Copyright, Zwischenablage tippen, Tippen abbrechen, Beenden.
 - X und Esc im Fenster blenden nur ins Tray aus. Beenden über den Button oder das Tray-Menü.
 
 Einstellungen (paste-as-keys.ini)

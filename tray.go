@@ -43,6 +43,13 @@ const (
 	idTrayType  = 402
 	idTrayAbort = 403
 	idTrayQuit  = 404
+	idTrayInfo  = 405 // Versions-/Copyright-Zeilen (deaktiviert)
+)
+
+// Menuetexte, die bei jedem Oeffnen gebraucht werden, einmalig erzeugen.
+var (
+	menuVersion   = u16(captionBase + " " + appVersion)
+	menuCopyright = u16(appCopyright)
 )
 
 // notifyIconData entspricht NOTIFYICONDATAW (x64: 976 Bytes).
@@ -154,6 +161,10 @@ func trayMenu() {
 	if busyNow {
 		typeFl, abortFl = mfString|mfGrayed, mfString
 	}
+	// Kopf: Version und Copyright (nur Anzeige, nicht anklickbar)
+	pAppendMenu.Call(m, mfString|mfGrayed, idTrayInfo, menuVersion)
+	pAppendMenu.Call(m, mfString|mfGrayed, idTrayInfo, menuCopyright)
+	pAppendMenu.Call(m, mfSeparator, 0, 0)
 	pAppendMenu.Call(m, mfString, idTrayShow, u16("Fenster zeigen"))
 	pAppendMenu.Call(m, typeFl, idTrayType, u16("Zwischenablage tippen (Ziel-Fenster anklicken)"))
 	pAppendMenu.Call(m, abortFl, idTrayAbort, u16("Tippen abbrechen"))

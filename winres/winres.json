@@ -9,7 +9,7 @@
       "0409": {
         "identity": {
           "name": "PasteAsKeys",
-          "version": "1.6.0.0"
+          "version": "1.7.0.0"
         },
         "description": "Paste-as-Keys",
         "minimum-os": "win7",
@@ -33,22 +33,22 @@
     "#1": {
       "0000": {
         "fixed": {
-          "file_version": "1.6.0.0",
-          "product_version": "1.6.0.0"
+          "file_version": "1.7.0.0",
+          "product_version": "1.7.0.0"
         },
         "info": {
           "0409": {
             "Comments": "",
-            "CompanyName": "",
+            "CompanyName": "kw-world.net",
             "FileDescription": "Paste-as-Keys: Zwischenablage als Tastenanschlaege in VMware/VNC tippen",
-            "FileVersion": "1.6.0",
+            "FileVersion": "1.7.0",
             "InternalName": "",
-            "LegalCopyright": "",
+            "LegalCopyright": "Copyright (c) 2026 kw-world.net",
             "LegalTrademarks": "",
             "OriginalFilename": "paste-as-keys.exe",
             "PrivateBuild": "",
             "ProductName": "Paste-as-Keys",
-            "ProductVersion": "1.6.0",
+            "ProductVersion": "1.7.0",
             "SpecialBuild": ""
           }
         }
