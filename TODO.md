@@ -2,11 +2,6 @@
 
 ## Offen
 
-### Housekeeping
-- [ ] Git-Repo anlegen (`git init`, erster Commit) – bisher keine Versionskontrolle
-- [ ] Version auf 1.2.0 heben (`winres/winres.json`, `go-winres make`) – Hotkey-Ziel, Menü-Maske, Icon sind neu
-- [ ] `build.cmd` einmal komplett unter Windows durchlaufen lassen (bisher nur Einzelschritte manuell)
-
 ### Praxistest
 - [ ] VMware Workstation / VMRC (native Konsole, nicht Browser)
 - [ ] noVNC im Browser
@@ -32,3 +27,6 @@
 - [x] Hotkey `alt+f12` statt Scroll Lock / `ctrl+shift+f12` (2026-12-18)
 - [x] Menü-Maske (Dummy-Taste VK E8) gegen Alt-Menü/Startmenü, `menumask=1` (2026-12-18)
 - [x] Icon (Tastenkappe + Clip + `>_`), in exe, Titel- und Taskleiste (2026-12-18)
+- [x] Version 1.2.0 (winres.json, Ressourcen neu erzeugt) (2026-12-18)
+- [x] `build.cmd` komplett unter Windows durchgelaufen; wechselt jetzt ins eigene Verzeichnis (2026-12-18)
+- [x] Git-Repo angelegt, erster Commit `Paste-as-Keys v1.2.0` (2026-12-18)
