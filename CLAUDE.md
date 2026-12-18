@@ -10,7 +10,7 @@ VNC ohne Clipboard-Channel, BIOS/Bootloader/Installer). Getippt wird nur, wenn e
 den Fokus hat.
 
 ## Stand (v1.6, 2026-12-18)
-- v1.6: Echter Tastendruck während des Tippens bricht ab und wird verschluckt (`abortonkey=1`), Meldung mit Prozent und Grund.
+- v1.6: Echter Tastendruck während des Tippens bricht ab und wird verschluckt (`abortonkey=1`), Meldung mit Prozent und Grund. Vom Benutzer getestet: funktioniert.
 - v1.5: Auswahl im Fenster wird gemerkt (`%APPDATA%\Paste-as-Keys\state.ini`, abschaltbar mit `remember=0`).
 - v1.4: Button „Markdown/HTML entfernen" im Editor (`markup.go`): nur auf Knopfdruck, Codeblöcke bleiben unverändert.
 - v1.3: Tray-Icon mit Status, Fortschritt, Benachrichtigung und Menü; X/Esc blenden ins Tray aus. Vom Benutzer getestet: funktioniert.
