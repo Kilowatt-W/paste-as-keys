@@ -10,7 +10,7 @@ VNC ohne Clipboard-Channel, BIOS/Bootloader/Installer). Getippt wird nur, wenn e
 den Fokus hat.
 
 ## Stand (v1.3, 2026-12-18)
-- v1.3: Tray-Icon mit Status, Fortschritt, Benachrichtigung und Menü; X/Esc blenden ins Tray aus.
+- v1.3: Tray-Icon mit Status, Fortschritt, Benachrichtigung und Menü; X/Esc blenden ins Tray aus. Vom Benutzer getestet: funktioniert.
 - v1.2: Hotkey-Fenster wird Ziel (Browser-Konsolen), Menü-Maske bei Alt/Win-Hotkey, Icon. Erste Praxistests erfolgreich.
 - Reines Go, **keine externen Abhängigkeiten**, nur `syscall` auf user32/kernel32/gdi32. Eine einzige exe.
 - Läuft **resident** im Hintergrund, Fenster per Hotkey (Standard: Scroll Lock im Ziel-Fenster).

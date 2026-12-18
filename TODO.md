@@ -9,6 +9,10 @@
 - [ ] Lange Texte / Sonderzeichen (DE: `@ € { } [ ] \ | ~`, Akzente) im Gast prüfen; `delay` ggf. anpassen
 
 ### Funktionen (Backlog aus CLAUDE.md)
+- [ ] Markdown/HTML entfernen → reiner Text (z. B. Befehle aus KI-Chats, Wikis, HTML-Quelltext). Vorschlag: Button im Editor
+      statt Automatik (sonst werden `#`-Kommentare in Shell-Skripten zu „Überschriften" und gelöscht); Codeblöcke
+      unverändert lassen, nur Zäune entfernen; HTML: Tags raus, `<br>`/`</p>` → Zeilenumbruch, Entities dekodieren,
+      `<script>`/`<style>` samt Inhalt weg. Logik plattformunabhängig in `text.go` mit Tests.
 - [ ] Auswahl im Fenster (Layout, Zeichensatz, Trim) persistieren
 - [ ] Weitere Layouts: CH-DE, UK, FR
 - [ ] Eingaben des Benutzers während des Tippens: Warnhinweis oder `BlockInput` (braucht Admin)
