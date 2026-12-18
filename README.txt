@@ -1,6 +1,6 @@
 Paste-as-Keys
 =============
-Copyright (c) 2026 kw-world.net – version: tray menu (right-click) or the exe's file properties.
+Copyright (c) 2026 kw-world.net – version: tray menu (right-click) or the exe's file properties. MIT License (LICENSE).
 Deutsche Version: LIESMICH.txt
 
 Types the clipboard text as real keystrokes into VMware and VNC consoles –

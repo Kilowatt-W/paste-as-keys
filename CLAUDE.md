@@ -40,8 +40,8 @@ den Fokus hat.
   Offen: VMware Workstation/VMRC, noVNC. Offene Punkte stehen in `TODO.md`.
 
 ## Repository
-Öffentlich auf GitHub: https://github.com/Kilowatt-W/paste-as-keys (Branch `main`, seit 2026-12-18). Keine Lizenzdatei
-(= alle Rechte vorbehalten). Vor dem ersten Push wurde ein interner Host-Name per `filter-branch` aus der Historie entfernt –
+Öffentlich auf GitHub: https://github.com/Kilowatt-W/paste-as-keys (Branch `main`, seit 2026-12-18). Lizenz: MIT
+(`LICENSE`, seit 2026-12-18, liegt ab v1.8.1 auch im Release-ZIP). Vor dem ersten Push wurde ein interner Host-Name per `filter-branch` aus der Historie entfernt –
 **keine internen Namen, Fenstertitel oder IPs in Code, Tests oder Doku übernehmen.**
 Releases: GitHub-Release je Version (Tag `vX.Y.Z`, Assets = ZIP + `.sha256` aus `release.cmd`), erstes Release v1.8.0 am 2026-12-18.
 Ablauf: Version heben → committen → `release.cmd` (exe aus sauberem Commit, `vcs.modified=false`) → `git tag -a vX.Y.Z` + push →

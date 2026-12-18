@@ -1,6 +1,6 @@
 @echo off
 REM Release-Paket: baut per build.cmd und erzeugt dist\paste-as-keys-<Version>.zip
-REM (exe, ini, LIESMICH.txt, README.txt) plus SHA256-Pruefsumme. Version kommt aus winres\winres.json.
+REM (exe, ini, LIESMICH.txt, README.txt, LICENSE) plus SHA256-Pruefsumme. Version kommt aus winres\winres.json.
 REM Benoetigt Windows 10/11 (tar.exe und certutil sind dort Bordmittel).
 setlocal
 cd /d "%~dp0"
@@ -23,6 +23,7 @@ copy /y paste-as-keys.exe "%STAGE%\" >nul || exit /b 1
 copy /y paste-as-keys.ini "%STAGE%\" >nul || exit /b 1
 copy /y LIESMICH.txt      "%STAGE%\" >nul || exit /b 1
 copy /y README.txt        "%STAGE%\" >nul || exit /b 1
+copy /y LICENSE           "%STAGE%\" >nul || exit /b 1
 
 if exist "dist\%NAME%.zip" del /q "dist\%NAME%.zip"
 tar -a -c -f "dist\%NAME%.zip" -C dist\stage "%NAME%" || exit /b 1

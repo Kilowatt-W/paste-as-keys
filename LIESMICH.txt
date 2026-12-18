@@ -1,6 +1,6 @@
 Paste-as-Keys
 =============
-Copyright (c) 2026 kw-world.net – Version siehe Tray-Menü (Rechtsklick) oder Dateieigenschaften der exe.
+Copyright (c) 2026 kw-world.net – Version siehe Tray-Menü (Rechtsklick) oder Dateieigenschaften der exe. MIT-Lizenz (LICENSE).
 English version: README.txt
 
 Tippt den Text der Zwischenablage als echte Tastenanschläge in VMware- und VNC-Konsolen –

@@ -35,11 +35,11 @@ End-user guides shipped in the release ZIP: `README.txt` (English), `LIESMICH.tx
 Requires Go (≥ 1.22) on Windows.
 
 - `build.cmd` – generates the Windows resources (`go-winres`), runs `go vet` and the tests, builds `paste-as-keys.exe`
-- `release.cmd` – runs `build.cmd` and creates `dist\paste-as-keys-<version>.zip` (exe, ini, README.txt,
+- `release.cmd` – runs `build.cmd` and creates `dist\paste-as-keys-<version>.zip` (exe, ini, README.txt, LICENSE,
   LIESMICH.txt) plus a SHA256 checksum
 
 The version lives in `version.go` and `winres/winres.json`; a test fails if they differ.
 Design notes and background (German): `CLAUDE.md`.
 
 ---
-Copyright (c) 2026 kw-world.net
+Copyright (c) 2026 kw-world.net – licensed under the [MIT License](LICENSE).

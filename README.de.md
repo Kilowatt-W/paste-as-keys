@@ -37,11 +37,11 @@ Anleitungen für Anwender im Release-ZIP: `LIESMICH.txt` (Deutsch), `README.txt`
 Benötigt Go (≥ 1.22) unter Windows.
 
 - `build.cmd` – erzeugt die Windows-Ressourcen (`go-winres`), führt `go vet` und die Tests aus, baut `paste-as-keys.exe`
-- `release.cmd` – ruft `build.cmd` und erzeugt `dist\paste-as-keys-<Version>.zip` (exe, ini, README.txt,
+- `release.cmd` – ruft `build.cmd` und erzeugt `dist\paste-as-keys-<Version>.zip` (exe, ini, README.txt, LICENSE,
   LIESMICH.txt) plus SHA256-Prüfsumme
 
 Die Version steht in `version.go` und `winres/winres.json`; ein Test schlägt fehl, wenn sie abweichen.
 Hintergründe und Entscheidungen: `CLAUDE.md`.
 
 ---
-Copyright (c) 2026 kw-world.net
+Copyright (c) 2026 kw-world.net – lizenziert unter der [MIT-Lizenz](LICENSE).
