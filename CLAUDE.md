@@ -47,6 +47,11 @@ Releases: GitHub-Release je Version (Tag `vX.Y.Z`, Assets = ZIP + `.sha256` aus 
 Ablauf: Version heben → committen → `release.cmd` (exe aus sauberem Commit, `vcs.modified=false`) → `git tag -a vX.Y.Z` + push →
 `gh release create vX.Y.Z dist\paste-as-keys-X.Y.Z.zip dist\paste-as-keys-X.Y.Z.zip.sha256`. Release-Notes Englisch + kurzer deutscher Teil.
 
+**Kopie nach kw-releases (ab 2027-01-01):** `.github/workflows/copy-release.yml` kopiert jedes veröffentlichte Release (ZIP + `.sha256` + Notes)
+1:1 nach `Kilowatt-W/kw-releases` (Tag dort `paste-as-keys-vX.Y.Z`, nicht „Latest“, damit openBOOX Latest bleibt) – ohne Neubau, gleiche Dateien.
+Auslöser: normaler Ablauf oben (`gh release create …`) oder manuell in GitHub Actions („Run workflow“, Tag z. B. `v1.8.0`, auch zum Nachholen).
+Braucht das Repo-Secret `RELEASE_TOKEN` (Contents-Schreibrecht auf kw-releases). Gleiches Muster wie openBOOX: Quellcode im eigenen Repo, öffentliche Downloads in kw-releases.
+
 ## Dateien
 | Datei | Inhalt |
 |---|---|

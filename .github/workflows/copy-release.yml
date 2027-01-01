@@ -1,0 +1,61 @@
+name: copy release to kw-releases
+
+# Kopiert ein veroeffentlichtes Release (ZIP + SHA256 + Notes) 1:1 nach Kilowatt-W/kw-releases
+# (Tag dort: paste-as-keys-vX.Y.Z). Es wird nichts neu gebaut - die Binaries sind dieselben Dateien.
+# Ausloeser: Release hier veroeffentlichen (gh release create vX.Y.Z ...) oder manuell fuer ein
+# bestehendes Release (Actions -> Run workflow -> Tag, z. B. v1.8.0).
+# Benoetigt das Secret RELEASE_TOKEN (Schreibrecht "Contents" auf kw-releases).
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag des Quell-Releases, z. B. v1.8.0'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    env:
+      SRC_REPO: ${{ github.repository }}
+      DST_REPO: Kilowatt-W/kw-releases
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      SRC_TOKEN: ${{ github.token }}
+      DST_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+    steps:
+      - name: Eingaben pruefen
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Ungueltiger Tag: $TAG"; exit 1; }
+          [ -n "$DST_TOKEN" ] || { echo "::error::Secret RELEASE_TOKEN fehlt in $SRC_REPO"; exit 1; }
+
+      - name: Assets und Release-Notes holen
+        run: |
+          mkdir dist
+          GH_TOKEN="$SRC_TOKEN" gh release download "$TAG" --repo "$SRC_REPO" --dir dist
+          GH_TOKEN="$SRC_TOKEN" gh release view "$TAG" --repo "$SRC_REPO" --json body,isPrerelease > meta.json
+          jq -r .body meta.json > notes.md
+          ls -la dist
+          [ -n "$(ls -A dist)" ] || { echo "::error::Release $TAG hat keine Assets"; exit 1; }
+          (cd dist && sha256sum -c -- *.sha256) || echo "::warning::SHA256-Pruefung nicht bestanden - Format der .sha256 pruefen"
+
+      - name: In kw-releases veroeffentlichen
+        run: |
+          DST_TAG="paste-as-keys-$TAG"
+          VER="${TAG#v}"
+          if GH_TOKEN="$DST_TOKEN" gh release view "$DST_TAG" --repo "$DST_REPO" >/dev/null 2>&1; then
+            echo "Release $DST_TAG existiert bereits - Dateien werden ersetzt."
+            GH_TOKEN="$DST_TOKEN" gh release upload "$DST_TAG" dist/* --repo "$DST_REPO" --clobber
+          else
+            PRE=()
+            [ "$(jq -r .isPrerelease meta.json)" = "true" ] && PRE=(--prerelease)
+            # --latest=false: "Latest" von kw-releases bleibt bei openBOOX
+            GH_TOKEN="$DST_TOKEN" gh release create "$DST_TAG" dist/* \
+              --repo "$DST_REPO" --title "Paste-as-Keys $VER" \
+              --notes-file notes.md --latest=false "${PRE[@]}"
+          fi
+          echo "Veroeffentlicht: https://github.com/$DST_REPO/releases/tag/$DST_TAG"
