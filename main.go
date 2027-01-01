@@ -112,6 +112,8 @@ func main() {
 	trayInit()
 	defer trayRemove()
 
+	go updateLoop()
+
 	ev, _, _ := pCreateEvent.Call(0, 0, 0, uintptr(unsafe.Pointer(evn)))
 	go func() {
 		for {

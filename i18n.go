@@ -77,6 +77,12 @@ const (
 	mMenuShow
 	mMenuType
 	mMenuAbort
+	mMenuUpdCheck
+	mMenuUpdNew
+	// Update-Pruefung
+	mUpdNew
+	mUpdCurrent
+	mUpdFail
 	// Fehler
 	mErrWindow
 	mErrHook
@@ -127,6 +133,12 @@ var texts = [msgCount][2]string{
 	mMenuShow:  {"Fenster zeigen", "Show window"},
 	mMenuType:  {"Zwischenablage tippen (Ziel-Fenster anklicken)", "Type clipboard (then click target window)"},
 	mMenuAbort: {"Tippen abbrechen", "Cancel typing"},
+
+	mMenuUpdCheck: {"Nach Updates suchen", "Check for updates"},
+	mMenuUpdNew:   {"Update %s verfügbar – Download öffnen", "Update %s available – open download"},
+	mUpdNew:       {"Neue Version %s verfügbar. Tray-Menü: „Download öffnen“.", "New version %s available. Tray menu: \"open download\"."},
+	mUpdCurrent:   {"Version %s ist aktuell.", "Version %s is up to date."},
+	mUpdFail:      {"Update-Prüfung fehlgeschlagen (kein Internet oder GitHub nicht erreichbar).", "Update check failed (no internet or GitHub unreachable)."},
 
 	mErrWindow: {"Fenster konnte nicht erstellt werden.", "Could not create the window."},
 	mErrHook:   {"Tastatur-Hook konnte nicht installiert werden – der Hotkey funktioniert nicht.", "Could not install the keyboard hook – the hotkey will not work."},

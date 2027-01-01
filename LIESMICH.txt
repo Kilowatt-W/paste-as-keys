@@ -47,6 +47,7 @@ delay=12            Pause zwischen Tasten in ms – erhöhen, wenn Zeichen fehle
 abortonkey=1        Jede Taste bricht das Tippen ab (0 = nur Esc)
 notify=1            Windows-Benachrichtigung am Ende
 remember=1          Auswahl im Fenster merken
+updatecheck=1       Täglich bei GitHub nach neuer Version sehen (0 = aus)
 match=...           Weitere Ziel-Fenster dauerhaft freigeben (Prozessname oder Teil des Titels)
 Details stehen als Kommentare in der ini.
 

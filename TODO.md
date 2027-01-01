@@ -38,4 +38,6 @@
 - [x] Alte 1.6.0-Dateien aus dist entfernt (2026-12-18)
 - [x] Öffentliches GitHub-Repo Kilowatt-W/paste-as-keys, interner Host-Name vorher aus der Historie entfernt (2026-12-18)
 - [x] Erstes GitHub-Release v1.8.0 mit ZIP und SHA256, Download-Link in README.md/README.de.md (2026-12-18)
+- [x] Update-Check gegen kw-releases (tägl., Tray-Menü, `updatecheck=0|1`), v1.9.0 (2027-01-01)
+- [ ] Update-Check im Praxistest (Proxy-Umgebung, ohne Internet)
 - [x] MIT-Lizenz (LICENSE), in READMEs/Anleitungen erwähnt, ab nächstem Release im ZIP (2026-12-18)

@@ -31,6 +31,7 @@ type config struct {
 	menuMask              bool   // bei Alt/Win-Hotkey Dummy-Taste senden (kein Alt-Menue/Startmenue)
 	notify                bool   // Windows-Benachrichtigung, wenn das Tippen endet
 	remember              bool   // Fensterauswahl in %APPDATA%\Paste-as-Keys\state.ini merken
+	updateCheck           bool   // taeglich bei GitHub nach neuer Version fragen (einziger Netzwerkzugriff)
 	abortOnKey            bool   // echter Tastendruck waehrend des Tippens bricht ab (und wird verschluckt)
 	language              string // Oberflaechensprache: auto (Windows), de, en
 }
@@ -51,6 +52,7 @@ var cfg = config{
 	notify:      true,
 	remember:    true,
 	abortOnKey:  true,
+	updateCheck: true,
 }
 
 // matches prueft Prozessname (Glob) und Fenstertitel (Teilstring) gegen die konfigurierten Ziele.
@@ -200,6 +202,10 @@ func loadConfig() {
 		case "notify":
 			if b, ok := parseBool(v); ok {
 				cfg.notify = b
+			}
+		case "updatecheck":
+			if b, ok := parseBool(v); ok {
+				cfg.updateCheck = b
 			}
 		case "menumask":
 			if b, ok := parseBool(v); ok {

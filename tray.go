@@ -39,11 +39,12 @@ const (
 	tpmNoNotify    = 0x0080
 	tpmReturnCmd   = 0x0100
 
-	idTrayShow  = 401
-	idTrayType  = 402
-	idTrayAbort = 403
-	idTrayQuit  = 404
-	idTrayInfo  = 405 // Versions-/Copyright-Zeilen (deaktiviert)
+	idTrayShow   = 401
+	idTrayType   = 402
+	idTrayAbort  = 403
+	idTrayQuit   = 404
+	idTrayUpdate = 406
+	idTrayInfo   = 405 // Versions-/Copyright-Zeilen (deaktiviert)
 )
 
 // Menuetexte, die bei jedem Oeffnen gebraucht werden, einmalig erzeugen.
@@ -133,6 +134,12 @@ func trayNotify(msg string) {
 	if !cfg.notify {
 		return
 	}
+	trayInfo(msg)
+}
+
+// trayInfo zeigt die Benachrichtigung immer (auch bei notify=0) - fuer Update-Meldungen,
+// die der Nutzer selbst angefordert hat bzw. einmal pro neuer Version erscheinen.
+func trayInfo(msg string) {
 	trayMu.Lock()
 	defer trayMu.Unlock()
 	if trayOn {
@@ -169,6 +176,9 @@ func trayMenu() {
 	pAppendMenu.Call(m, typeFl, idTrayType, u16(tr(mMenuType)))
 	pAppendMenu.Call(m, abortFl, idTrayAbort, u16(tr(mMenuAbort)))
 	pAppendMenu.Call(m, mfSeparator, 0, 0)
+	updText, _ := updateMenuItem()
+	pAppendMenu.Call(m, mfString, idTrayUpdate, u16(updText))
+	pAppendMenu.Call(m, mfSeparator, 0, 0)
 	pAppendMenu.Call(m, mfString, idTrayQuit, u16(tr(mQuit)))
 	pSetMenuDefaultItem.Call(m, idTrayShow, 0)
 
@@ -186,6 +196,8 @@ func trayMenu() {
 		go directPaste()
 	case idTrayAbort:
 		abortReq.Store(true)
+	case idTrayUpdate:
+		updateMenuAction()
 	case idTrayQuit:
 		quit()
 	}

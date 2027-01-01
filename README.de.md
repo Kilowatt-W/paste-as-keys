@@ -31,6 +31,11 @@ Konfiguration: `paste-as-keys.ini` neben der exe (kommentierte Vorlage liegt bei
 Die Auswahl im Fenster (Layout, Zeichensatz, Zeilenumbrüche) merkt sich das Tool in
 `%APPDATA%\Paste-as-Keys\state.ini` (abschaltbar mit `remember=0`).
 
+Update-Prüfung: Einmal täglich (und kurz nach dem Start) fragt das Tool bei GitHub (`api.github.com`, Releases von
+`Kilowatt-W/kw-releases`) nach einer neueren Version und zeigt einen Tray-Hinweis plus Menüpunkt „Download öffnen“.
+Das ist der einzige Netzwerkzugriff; außer der Anfrage wird nichts gesendet. Abschaltbar mit `updatecheck=0`
+(der Menüpunkt „Nach Updates suchen“ geht trotzdem auf Wunsch).
+
 Anleitungen für Anwender im Release-ZIP: `LIESMICH.txt` (Deutsch), `README.txt` (Englisch).
 
 ## Build

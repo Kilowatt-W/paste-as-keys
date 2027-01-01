@@ -47,6 +47,7 @@ delay=12            Pause between keys in ms – increase if characters go missi
 abortonkey=1        Any key cancels typing (0 = Esc only)
 notify=1            Windows notification at the end
 remember=1          Remember the window selection
+updatecheck=1       Daily check on GitHub for a new version (0 = off)
 match=...           Permanently allow more target windows (process name or part of the title)
 Details are in the comments of the ini file.
 

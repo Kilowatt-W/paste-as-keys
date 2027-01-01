@@ -29,6 +29,11 @@ Configuration: `paste-as-keys.ini` next to the exe (commented template included,
 The window selection (layout, character set, line breaks) is remembered in
 `%APPDATA%\Paste-as-Keys\state.ini` (disable with `remember=0`).
 
+Update check: once a day (and shortly after start) the tool asks GitHub (`api.github.com`, releases of
+`Kilowatt-W/kw-releases`) for a newer version and shows a tray notice plus a menu item "open download".
+It is the only network access; nothing is sent besides the request. Disable with `updatecheck=0`
+(the menu item "Check for updates" still works on demand).
+
 End-user guides shipped in the release ZIP: `README.txt` (English), `LIESMICH.txt` (German).
 
 ## Build

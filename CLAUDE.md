@@ -52,12 +52,17 @@ Ablauf: Version heben → committen → `release.cmd` (exe aus sauberem Commit, 
 Auslöser: normaler Ablauf oben (`gh release create …`) oder manuell in GitHub Actions („Run workflow“, Tag z. B. `v1.8.0`, auch zum Nachholen).
 Braucht das Repo-Secret `RELEASE_TOKEN` (Contents-Schreibrecht auf kw-releases). Gleiches Muster wie openBOOX: Quellcode im eigenen Repo, öffentliche Downloads in kw-releases.
 
+**Update-Check (ab v1.9.0):** `update.go` (plattformunabhängig, getestet: Tag-Filter `paste-as-keys-v`, Semver-Vergleich, Link-Validierung auf
+`github.com/Kilowatt-W/kw-releases/`) und `update_windows.go` (WinHTTP, Systemproxy, 30 s nach Start + alle 24 h, Tray-Menüpunkt, `updatecheck=0|1`).
+Bewusst **nicht** `/releases/latest` (dort liegt openBOOX). Bei Tag-Schema-Änderung im Workflow beides anpassen. Nie Token/Secrets ins Binary.
+
 ## Dateien
 | Datei | Inhalt |
 |---|---|
 | `main.go` | Einstieg, Low-Level-Tastatur-Hook (Hotkey), Single-Instance, Message-Loop (Strg+Enter, Strg+A) |
 | `gui.go` | Fenster, Controls, Layout (DPI-skaliert), `wndProc`, Zwischenablage→Editor, `startSend` |
 | `tray.go` | Tray-Icon (`Shell_NotifyIconW`, NOTIFYICONDATAW 976 Bytes x64), Tooltip/Benachrichtigung, Kontextmenü, `quit` |
+| `update.go`, `update_windows.go` | Update-Check (Logik + Tests / WinHTTP, Tray-Anbindung) |
 | `typing.go` | `typeFlow` (auf Fokus warten, tippen, Esc-Abbruch), `pressStep`, Ziel-Fenster-Erkennung (`allowed`) |
 | `winapi.go` | alle DLL-Procs, `SendInput`-Wrapper, Clipboard (CF_UNICODETEXT), Vordergrundfenster, Hilfsfunktionen |
 | `text.go` | **plattformunabhängig**: `cleanText`, `toLatin1`, DE/US-Tastentabellen, `planText` (Text → Tastenplan) |
